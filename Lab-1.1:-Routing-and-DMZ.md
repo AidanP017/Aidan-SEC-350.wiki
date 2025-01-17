@@ -115,7 +115,7 @@ To start, ensure that Log01 is on the DMZ network.
 
 ![image](https://github.com/user-attachments/assets/159637d8-54cb-463b-8720-897dd9445a88)
 
-Reference the steps for the [Web01 Configuration](https://github.com/AidanP017/Aidan-SEC-350/wiki/Lab-1.1:-Routing-and-DMZ#web01-configuration) to complete the configuration for Log01.
+Reference the steps for the [Web01 configuration](https://github.com/AidanP017/Aidan-SEC-350/wiki/Lab-1.1:-Routing-and-DMZ#web01-configuration) to complete the configuration for Log01.
 
 When configured, verify connectivity.
 
