@@ -18,5 +18,10 @@ Use the below two commands to configure sudo privileges for the named user and c
 
 Using the ```nmtui``` command, configure the IP information for your VM.
 
-![image](https://github.com/user-attachments/assets/20941d44-522c-465b-8dd3-6e6a4458384c)
+Then run the ```ip a``` command to verify your IP configurations.
+
+Lastly, verify connectivity by navigating to champlain.edu.
+
+![image](https://github.com/user-attachments/assets/962e8dcd-4077-4300-9c67-2b5c0c6a0091)
+***
 
