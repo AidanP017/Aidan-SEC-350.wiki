@@ -53,3 +53,22 @@ Finally, ping google.com to verify proper connectivity.
 
 ![image](https://github.com/user-attachments/assets/33e8d236-372c-4632-9f1a-8fceee9781ac)
 ***
+# Web01 Configuration
+To start, ensure that Web01 is on the WAN network.
+
+![image](https://github.com/user-attachments/assets/479423f0-bd2e-4b95-b001-719f6f00d5a2)
+
+Run the ```nmtui``` command and configure the IP information and hostname. Reference [this](https://github.com/AidanP017/Aidan-SYS-255/wiki/Lab-03-%E2%80%90-Linux) for proper configuration steps.
+
+Run the command ```ifconfig``` to verify your IP configurations.
+
+Next, create a named user with sudo privileges.
+
+```
+useradd aidan
+passwd aidan
+usermod -aG wheel aidan
+```
+
+Then ping the default gateway/DNS to verify connectivity.
+***
