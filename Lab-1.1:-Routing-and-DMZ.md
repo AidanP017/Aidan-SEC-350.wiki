@@ -115,3 +115,10 @@ To start, ensure that Log01 is on the DMZ network.
 
 ![image](https://github.com/user-attachments/assets/159637d8-54cb-463b-8720-897dd9445a88)
 
+Reference the steps for the [Web01 Configuration]() to complete the configuration for Log01.
+
+When configured, verify connectivity.
+
+![image](https://github.com/user-attachments/assets/9a222ff6-42c8-435b-8a44-6eda5bb98107)
+***
+# Additional Web01 Configurations
