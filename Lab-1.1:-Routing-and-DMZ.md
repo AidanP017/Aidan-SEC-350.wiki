@@ -45,3 +45,11 @@ Using the command ```set interfaces ethernet ethX address IPADDRESS/MASK``` wher
 
 Rerun the ```show interfaces``` command to verify the IP configurations.
 
+For the default gateway and DNS, configure them referencing the below commands.
+
+![image](https://github.com/user-attachments/assets/3a759ce1-542c-4104-a02f-7fd3ea906a7d)
+
+Finally, ping google.com to verify proper connectivity.
+
+![image](https://github.com/user-attachments/assets/33e8d236-372c-4632-9f1a-8fceee9781ac)
+***
