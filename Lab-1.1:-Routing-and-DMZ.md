@@ -6,7 +6,7 @@ To start, ensure that RW01 is on the WAN network.
 
 ![image](https://github.com/user-attachments/assets/af358c10-4e8f-4575-9704-9868390f33b8)
 
-Log in as Champuser (Ch@mpl@1n!22) and open a terminal. Then change the password using the ```passwd``` command to secure your default account.
+Log in and open a terminal. Then change the password using the ```passwd``` command to secure your default account.
 
 Add a new user with your name using the ```sudo adduser``` command. Create a password and use the default values when prompted.
 
@@ -24,4 +24,24 @@ Lastly, verify connectivity by navigating to champlain.edu.
 
 ![image](https://github.com/user-attachments/assets/962e8dcd-4077-4300-9c67-2b5c0c6a0091)
 ***
+# FW01 Configuration
+To start, ensure that FW01 is on the WAN, DMZ, and LAN networks. Add a new network adapter if needed.
+
+![image](https://github.com/user-attachments/assets/b7f6cbd7-e674-4496-863f-fc84fb99aee2)
+
+Log in and set the hostname using the following commands. vyOS functions like a Cisco Packet Tracer terminal, so apply that knowledge to configure things properly.
+
+**Important Note**: ```Ctrl + L``` to clear the terminal.
+
+![image](https://github.com/user-attachments/assets/f9bf2910-1ccb-4746-ae64-6239aa0479d1)
+
+Set the following descriptions for eth0, eth1, and eth2. Run the command ```show interfaces``` to verify their configuration.
+
+![image](https://github.com/user-attachments/assets/875f955b-5117-4646-98da-578351514e96)
+
+![image](https://github.com/user-attachments/assets/a5695946-db64-4836-ad01-0252ed06ac0b)
+
+Using the command ```set interfaces ethernet ethX address IPADDRESS/MASK``` where ```X``` is between 0 and 2, configure the IP addresses and subnet masks to associate with each network adapter. Then commit the changes, save them, and exit.
+
+Rerun the ```show interfaces``` command to verify the IP configurations.
 
