@@ -72,3 +72,46 @@ usermod -aG wheel aidan
 
 Then ping the default gateway/DNS to verify connectivity.
 ***
+# Additional FW01 Configurations
+## FW01 Configuration for NAT
+To configure NAT on FW01, use the following block of code.
+
+```
+configure
+set nat source rule 10 description "NAT FROM DMZ to WAN"
+set nat source rule 10 outbound-interface eth0
+set nat source rule 10 source address 172.16.50.0/29
+set nat source rule 10 translation address masquerade
+commit
+save
+```
+
+Display the rule by running the command ```show nat source rule 10```.
+
+![image](https://github.com/user-attachments/assets/e9542bd1-324d-4598-8294-58de035ef17e)
+
+On Web01, it should now be possible to ping by IP address but not hostname as of yet.
+
+![image](https://github.com/user-attachments/assets/9f808724-1573-4dfc-80a1-245b62e9d488)
+
+## FW01 Configuration for DNS Forwarding
+To configure DNS forwarding on FW01, use the following block of code.
+
+```
+configure
+set service dns forwarding listen-address 172.16.50.2
+set service dns forwarding allow-from 172.16.50.0/29
+set service dns forwarding system
+commit
+save
+```
+
+On Web01, it should now be possible to ping by hostname as well.
+
+![image](https://github.com/user-attachments/assets/fedabbce-585f-4fbc-ac85-d0e60bacf613)
+***
+# Log01 Configuration
+To start, ensure that Log01 is on the DMZ network.
+
+![image](https://github.com/user-attachments/assets/159637d8-54cb-463b-8720-897dd9445a88)
+
