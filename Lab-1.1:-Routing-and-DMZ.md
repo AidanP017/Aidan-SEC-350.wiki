@@ -16,3 +16,7 @@ Use the below two commands to configure sudo privileges for the named user and c
 
 ![image](https://github.com/user-attachments/assets/3cfac67d-c699-4229-b666-21a67425eadb)
 
+Using the ```nmtui``` command, configure the IP information for your VM.
+
+![image](https://github.com/user-attachments/assets/20941d44-522c-465b-8dd3-6e6a4458384c)
+
