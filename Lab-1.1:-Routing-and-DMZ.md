@@ -122,3 +122,24 @@ When configured, verify connectivity.
 ![image](https://github.com/user-attachments/assets/9a222ff6-42c8-435b-8a44-6eda5bb98107)
 ***
 # Additional Web01 Configurations
+## Web01 Configuration for httpd
+On Web01, install **httpd** by running the command ```sudo yum install httpd```.
+
+Start **httpd** when installed and verify its status.
+
+```
+sudo systemctl start httpd
+sudo systemctl status httpd
+```
+## Web01 Configuration for Firewall
+Add ports 80 (http) and 443 (https) to the firewall on Web01.
+
+```
+sudo firewall-cmd --add-port=80/tcp --permanent
+sudo firewall-cmd --add-port=443/tcp --permanent
+```
+
+Then reload the firewall: ```sudo firewall-cmd --reload```
+
+Verify that the ports were added: ```sudo firewall-cmd --list-all```
+***
