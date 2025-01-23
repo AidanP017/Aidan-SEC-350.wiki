@@ -170,3 +170,25 @@ It should now be possible to navigate to my httpd server at **http://172.16.50.3
 
 ![image](https://github.com/user-attachments/assets/f47720a8-e0e2-4868-802f-26a5b8498861)
 ***
+# rsyslog Configurations
+## Log01
+Allow UDP and TCP port 514 for syslog traffic permanently and reload the firewall.
+
+```
+sudo firewall-cmd --permanent --add-port=514/udp
+sudo firewall-cmd --permanent --add-port=514/tcp
+sudo firewall-cmd --reload
+```
+
+Run ```sudo firewall-cmd --list-all``` to ensure the ports were added.
+
+Open the file **/etc/rsyslog.conf** with Vim and uncomment the following lines.
+
+![image](https://github.com/user-attachments/assets/2db4f7fb-8d59-40ee-86ae-4a723a0f79c3)
+
+Save your changes and restart the service: ```systemctl restart rsyslog```
+
+Run the command ```netstat -tupan | grep 514``` to verify if **rsyslog** is listening to these ports appropriately.
+
+![image](https://github.com/user-attachments/assets/449c3bb0-ac37-473d-8531-737aee1ee0be)
+## Web01
