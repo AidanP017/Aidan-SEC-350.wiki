@@ -213,3 +213,7 @@ On Log01, run ```sudo tail /var/log/messages``` and the Web01 message should be 
 
 ![image](https://github.com/user-attachments/assets/e5a8564c-4458-41ac-8422-cab94c856efb)
 ***
+# SSH Session on RW01
+Finally, use an SSH session to log in to Web01 from RW01. Then in Web01, use another SSH session to log in to Log01.
+
+![image](https://github.com/user-attachments/assets/ffe8585b-2385-40c5-8ef6-a1feef053ff5)
