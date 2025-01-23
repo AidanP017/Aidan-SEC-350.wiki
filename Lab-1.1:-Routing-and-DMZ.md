@@ -192,3 +192,17 @@ Run the command ```netstat -tupan | grep 514``` to verify if **rsyslog** is list
 
 ![image](https://github.com/user-attachments/assets/449c3bb0-ac37-473d-8531-737aee1ee0be)
 ## Web01
+Install **rsyslog** if not installed: ```sudo yum install rsyslog```
+
+Run the command ```sudo vi /etc/rsyslog.d/sec350.conf``` to create a file called **sec350.conf** in the specified directory.
+
+Make sure the following text is entered on the first line in the file.
+
+![image](https://github.com/user-attachments/assets/f43a8aa2-8e7f-48fc-8dd8-5b25488c4589)
+
+Save the file and make sure **rsyslog** is running.
+
+```
+systemctl start rsyslog
+systemctl status rsyslog
+```
