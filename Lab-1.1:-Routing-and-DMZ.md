@@ -132,14 +132,41 @@ sudo systemctl start httpd
 sudo systemctl status httpd
 ```
 ## Web01 Configuration for Firewall
-Add ports 80 (http) and 443 (https) to the firewall on Web01.
+Add ports 80 and 443 to the firewall on Web01.
 
 ```
 sudo firewall-cmd --add-port=80/tcp --permanent
 sudo firewall-cmd --add-port=443/tcp --permanent
 ```
 
+Add **http** and **https** as services.
+
+```
+sudo firewall-cmd --permanent --add-service=http
+sudo firewall-cmd --permanent --add-service=https
+```
+
 Then reload the firewall: ```sudo firewall-cmd --reload```
 
 Verify that the ports were added: ```sudo firewall-cmd --list-all```
+***
+# Additional RW01 Configurations
+## Testing httpd on Web01 From RW01
+Next, RW01 was configured to tell it that any address in my DMZ should route via my firewall’s WAN interface. In this case, anything addressed to the 172.16.50.0/29 network will go through the 10.0.17.1XX router.
+
+On RW01, go to the **Advanced Network Configuration** settings. Then open **Wired connection 1**.
+
+Under the **IPv4 Settings** tab, click on **Routes**.
+
+Then add the necessary route. In my case...
+
+![image](https://github.com/user-attachments/assets/cfce473e-41a1-4794-a513-67d051bcfe37)
+
+Click **OK** and save your configuration.
+
+Run the command ```sudo systemctl restart NetworkManager.service``` to restart the network. Do the same on Web01 for consistency.
+
+It should now be possible to navigate to my httpd server at **http://172.16.50.3** from RW01.
+
+![image](https://github.com/user-attachments/assets/f47720a8-e0e2-4868-802f-26a5b8498861)
 ***
