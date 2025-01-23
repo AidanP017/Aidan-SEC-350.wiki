@@ -206,3 +206,10 @@ Save the file and make sure **rsyslog** is running.
 systemctl start rsyslog
 systemctl status rsyslog
 ```
+
+On Web01, run the command ```logger -t test TESTFROMWEB01TOLOG01``` to send a message to Log01.
+
+On Log01, run ```sudo tail /var/log/messages``` and the Web01 message should be visible.
+
+![image](https://github.com/user-attachments/assets/e5a8564c-4458-41ac-8422-cab94c856efb)
+***
