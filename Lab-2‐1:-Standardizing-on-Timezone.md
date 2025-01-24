@@ -22,3 +22,19 @@ Now, by creating a new **rsyslog** entry, ```cat``` can be used like before to s
 
 ![image](https://github.com/user-attachments/assets/89c1f267-76f2-4a7a-80e6-5f7fcd01dbce)
 ***
+# Applying Changes to Other VMs
+## Web01
+On Web01, open the **/etc/rsyslog.conf** and uncomment the following line.
+
+![image](https://github.com/user-attachments/assets/fcf0ab76-8737-4ede-a074-eed9b11ba0bc)
+
+Restart **rsyslog** and create a new log entry. Using the ```cat``` command in a similar manner, it should yield a similar output to that of RW01.
+
+![image](https://github.com/user-attachments/assets/d3125c21-2a54-4e8f-ad71-4b223c1d7ff7)
+
+## Log01
+On Log01, repeat the same steps as Web01 as done on RW01.
+
+When done correctly, once again using the ```cat``` command should yield a similar output to that of RW01 and Web01.
+
+![image](https://github.com/user-attachments/assets/c3b8f494-25ea-4f4c-9c20-d6a2f8073e5d)
