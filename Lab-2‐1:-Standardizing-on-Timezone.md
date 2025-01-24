@@ -33,7 +33,7 @@ Restart **rsyslog** and create a new log entry. Using the ```cat``` command in a
 ![image](https://github.com/user-attachments/assets/d3125c21-2a54-4e8f-ad71-4b223c1d7ff7)
 
 ## Log01
-On Log01, repeat the same steps as [Web01](https://github.com/AidanP017/Aidan-SEC-350/wiki/Lab-2%E2%80%901:-Standardizing-on-Timezone#web01) as done on RW01.
+On Log01, repeat the same steps as [Web01](https://github.com/AidanP017/Aidan-SEC-350/wiki/Lab-2%E2%80%901:-Standardizing-on-Timezone#web01) as done on [RW01](https://github.com/AidanP017/Aidan-SEC-350/wiki/Lab-2%E2%80%901:-Standardizing-on-Timezone#rw01-logging).
 
 When done correctly, once again using the ```cat``` command should yield a similar output to that of RW01 and Web01.
 
