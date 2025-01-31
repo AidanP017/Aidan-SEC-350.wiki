@@ -64,3 +64,8 @@ On the other computer, access MGMT01 and enter the PIN you created. Choose the d
 From there, you should have remote access to MGMT01.
 
 ![image](https://github.com/user-attachments/assets/ac40c513-4471-4eef-b404-e4f4fa88ca8c)
+
+Open a terminal and SSH into Log01. Make sure that your VM is on.
+
+![image](https://github.com/user-attachments/assets/83e97f8a-3d4b-4e2b-acdd-4d24b633e3dc)
+***
