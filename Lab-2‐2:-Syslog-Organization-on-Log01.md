@@ -69,3 +69,27 @@ Open a terminal and SSH into Log01. Make sure that your VM is on.
 
 ![image](https://github.com/user-attachments/assets/83e97f8a-3d4b-4e2b-acdd-4d24b633e3dc)
 ***
+# Additional Log01 Configurations
+## Log Organization
+To segregate remote logs on Log01, they will be stored in a directory hierarchy.
+
+Edit the **/etc/rsyslog.conf** file and reapply the comments like so.
+
+![image](https://github.com/user-attachments/assets/2dc9b1ee-2cce-47d4-afbc-43ba8cc31d17)
+
+Using the ```wget``` command, obtain the contents of the web page at https://raw.githubusercontent.com/gmcyber/sec350-share/main/03-sec350.conf and do so in the **/etc/rsyslog.d** directory.
+
+![image](https://github.com/user-attachments/assets/794f14cc-04a0-46a3-bba1-4a8ae320a595)
+
+You can ```cat``` the configuration file to verify that it has been obtained.
+
+![image](https://github.com/user-attachments/assets/e20afbf8-44a0-42e2-8f93-95908e00d4f3)
+
+Restart rsyslog. Then SSH into Web01 and use the ```logger``` command to test logging.
+
+![image](https://github.com/user-attachments/assets/7eec152f-a7db-4b4e-98c9-6888b629dd6d)
+
+The screenshot below shows the log from Web01 and its contents.
+
+![image](https://github.com/user-attachments/assets/b9654042-083a-4ab5-bdcf-1327886bf801)
+***
