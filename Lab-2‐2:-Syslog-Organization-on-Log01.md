@@ -11,7 +11,7 @@ Power on the VM and configure the IP address and hostname using ```nmtui```.
 Run the command ```ip a``` to verify your IP configurations.
 ***
 # FW01 Configuration for MGMT01
-# Source Rule
+## Source Rule
 On FW01, create the source rule for MGMT01.
 
 ```
