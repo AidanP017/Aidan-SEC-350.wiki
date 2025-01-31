@@ -93,3 +93,18 @@ The screenshot below shows the log from Web01 and its contents.
 
 ![image](https://github.com/user-attachments/assets/b9654042-083a-4ab5-bdcf-1327886bf801)
 ***
+# Additional Web01 Configurations
+## Logging Authorization Events
+On Web01, modify the rsyslog client configuration file created back in [Lab 1-1](https://github.com/AidanP017/Aidan-SEC-350/wiki/Lab-1.1:-Routing-and-DMZ#web01) to look like such.
+
+![image](https://github.com/user-attachments/assets/ee8f0564-02d8-45a3-b58d-04d69e20696e)
+
+Save the changes and restart rsyslog.
+***
+# Testing Logs
+On RW01, SSH into Web01 and generate at least 1 failed login attempt before logging in with the correct password.
+
+Then on MGMT01, SSH into Log01 and ```cat``` the **sshd.log** file. You should see the failed login attempts from RW01 to Web01.
+
+![image](https://github.com/user-attachments/assets/481619b3-252b-4b04-bb37-7ae6a95348ab)
+***
