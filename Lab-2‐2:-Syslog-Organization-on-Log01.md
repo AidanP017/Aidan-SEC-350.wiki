@@ -124,3 +124,18 @@ Exit out of the SSH session (if this was used from MGMT01) and attempt to SSH ba
 ![image](https://github.com/user-attachments/assets/2b362e22-83d6-4e9e-9507-210dfa5a922a)
 
 Back on MGMT01, SSH into Log01 and run the ```tree``` command in the **/var/log/remote-syslog** directory.
+
+In the event that the ```tree``` command is not installed, you will need to update the CentOS7 repository to install updates with the ```yum``` command.
+
+* Navigate to the **/etc/yum.repos.d** directory: ```cd /etc/yum.repos.d```
+* Copy the configurations to the system: ```sudo wget "https://raw.githubusercontent.com/ItsMmmike/SEC-350/refs/heads/main/test/CentOS.repo"```
+* Update the repository changes:
+* * ```yum clean all```
+* * ```yum makecache```
+* Update Yum and install the desired package if needed.
+* * ```yum update```
+* * ```yum install tree```
+
+The ```tree``` command in the screenshot below shows the tree structure of Log01's **/var/log/remote-syslog** directory, while the ```cat``` command shows the failed login messages from FW01.
+
+![image](https://github.com/user-attachments/assets/6a0d5cae-b038-450e-a87e-b3772734361e)
