@@ -9,6 +9,8 @@ To start, update MGMT01 to be on your LAN network.
 Power on the VM and configure the IP address and hostname using ```nmtui```.
 
 Run the command ```ip a``` to verify your IP configurations.
+
+Create a named user with the ```sudo adduser <username>``` command and configure sudo privileges with the ```sudo usermod -aG sudo <username>``` command.
 ***
 # FW01 Configuration for MGMT01
 ## Source Rule
@@ -40,3 +42,6 @@ commit
 save
 ```
 
+Restart MGMT01 and you should now have network connectivity.
+***
+# 
