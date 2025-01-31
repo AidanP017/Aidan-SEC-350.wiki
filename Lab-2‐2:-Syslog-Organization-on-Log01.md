@@ -1,5 +1,5 @@
 # Purpose
-TBA
+In this lab, we used our MGMT01, FW01, Log01, Web01, and RW01 virtual machines to configure and test logs as well as their architecture.
 ***
 # MGMT01 Setup
 To start, update MGMT01 to be on your LAN network.
