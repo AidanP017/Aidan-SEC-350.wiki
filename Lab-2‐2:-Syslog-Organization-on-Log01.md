@@ -108,3 +108,19 @@ Then on MGMT01, SSH into Log01 and ```cat``` the **sshd.log** file. You should s
 
 ![image](https://github.com/user-attachments/assets/481619b3-252b-4b04-bb37-7ae6a95348ab)
 ***
+# Additional FW01 Configurations
+## Logging Authorization Events
+Lastly, the VYOS configuration on FW01 was adjusted to send authentication messages to Log01.
+
+```
+configure
+set system syslog host 172.16.50.5 facility authpriv level info
+commit
+save
+```
+
+Exit out of the SSH session (if this was used from MGMT01) and attempt to SSH back into FW01 as a non-existent user.
+
+![image](https://github.com/user-attachments/assets/2b362e22-83d6-4e9e-9507-210dfa5a922a)
+
+Back on MGMT01, SSH into Log01 and run the ```tree``` command in the **/var/log/remote-syslog** directory.
