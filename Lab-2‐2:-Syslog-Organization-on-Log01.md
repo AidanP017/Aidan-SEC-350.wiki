@@ -99,7 +99,7 @@ On Web01, modify the rsyslog client configuration file created back in [Lab 1-1]
 
 ![image](https://github.com/user-attachments/assets/ee8f0564-02d8-45a3-b58d-04d69e20696e)
 
-Save the changes and restart rsyslog.
+Save the changes and restart rsyslog. This will allow you to log authpriv messages and have them be forwarded to the server.
 ***
 # Testing Logs
 On RW01, SSH into Web01 and generate at least 1 failed login attempt before logging in with the correct password.
@@ -110,7 +110,7 @@ Then on MGMT01, SSH into Log01 and ```cat``` the **sshd.log** file. You should s
 ***
 # Additional FW01 Configurations
 ## Logging Authorization Events
-Lastly, the VYOS configuration on FW01 was adjusted to send authentication messages to Log01.
+Lastly, the VYOS configuration on FW01 was adjusted to send authentication messages to a remote Syslog server. In this case, it was Log01.
 
 ```
 configure
@@ -161,5 +161,3 @@ From there, you can copy the key pair to another virtual machine like Log01 or W
 ```ssh-copy-id aidan@<IP Address of VM here>```
 
 Then by opening an SSH session using the IP address of the virtual machine you copied the key pair to, ```ssh aidan@<IP address of VM here>```, you should be able to log in without a password.
-
-##
