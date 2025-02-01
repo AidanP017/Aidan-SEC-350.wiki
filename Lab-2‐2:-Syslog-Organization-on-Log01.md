@@ -153,4 +153,13 @@ save
 
 You should be able to enter your new password the next time you log in as your user.
 
-## 
+## How to Set Up SSH Key-Based Authentication
+On MGMT01, you can set up SSH key-based authentication by entering the following command: ```ssh-keygen``` (creating a passphrase is optional but recommended).
+
+From there, you can copy the key pair to another virtual machine like Log01 or Web01.
+
+```ssh-copy-id aidan@<IP Address of VM here>```
+
+Then by opening an SSH session using the IP address of the virtual machine you copied the key pair to, ```ssh aidan@<IP address of VM here>```, you should be able to log in without a password.
+
+##
