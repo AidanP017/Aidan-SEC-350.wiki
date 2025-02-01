@@ -1,5 +1,5 @@
 # Purpose
-For this lab, we configured the **/etc/rsyslog.conf** file on RW01, Web01, and Log01 to yield outputs with timezone information and increased fidelity.
+For this lab, we configured the **/etc/rsyslog.conf** file on RW01, Web01, and Log01 to yield outputs with time zone information and increased fidelity.
 ***
 # RW01 Logging
 On RW01, open a terminal.
