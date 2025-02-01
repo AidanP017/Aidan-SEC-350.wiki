@@ -125,7 +125,7 @@ Exit out of the SSH session (if this was used from MGMT01) and attempt to SSH ba
 
 Back on MGMT01, SSH into Log01 and run the ```tree``` command in the **/var/log/remote-syslog** directory.
 
-In the event that the ```tree``` command is not installed, you will need to update the CentOS7 repository to install updates with the ```yum``` command.
+In the event that the ```tree``` command is not installed, you will need to update the CentOS 7 repository to install updates with the ```yum``` command.
 
 * Navigate to the **/etc/yum.repos.d** directory: ```cd /etc/yum.repos.d```
 * Copy the configurations to the system: ```sudo wget "https://raw.githubusercontent.com/ItsMmmike/SEC-350/refs/heads/main/test/CentOS.repo"```
