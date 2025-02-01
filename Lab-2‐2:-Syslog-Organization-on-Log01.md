@@ -139,3 +139,18 @@ In the event that the ```tree``` command is not installed, you will need to upda
 The ```tree``` command in the screenshot below shows the tree structure of Log01's **/var/log/remote-syslog** directory, while the ```cat``` command shows the failed login messages from FW01.
 
 ![image](https://github.com/user-attachments/assets/6a0d5cae-b038-450e-a87e-b3772734361e)
+***
+# Other Important Configurations
+## How to Change a VYOS Password
+On FW01, you can change a VYOS password by entering the following commands.
+
+```
+configure
+set system login user <username> authentication plaintext-password <new password>
+commit
+save
+```
+
+You should be able to enter your new password the next time you log in as your user.
+
+## 
