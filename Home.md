@@ -15,3 +15,19 @@ This wiki covers Network & Security Controls (SEC-350). This course examines net
 * Proxy Servers
 * Security Policies and Standards 
 ***
+## Wiki Index
+### Week 1: Routing and Demilitarized Zone (DMZ) Networks
+Week 1 covered introductory material as well as routing and Demilitarized Zone (DMZ) networks. This week's material includes three journal entries.
+
+[Lab 1.1: Routing and DMZ](https://github.com/AidanP017/Aidan-SEC-350/wiki/Lab-1.1:-Routing-and-DMZ)
+
+[Lab 1.1.1: FW01 and VYOS Setup](https://github.com/AidanP017/Aidan-SEC-350/wiki/Lab-1.1.1:-FW01-and-VYOS-Setup)
+
+[Lab 1.1.2: Syslog Setup](https://github.com/AidanP017/Aidan-SEC-350/wiki/Lab-1.1.2:-Syslog-Setup)
+
+### Weeks 2 + 3: Logging
+Week 2 covered material about logging with a main focus on standardizing time zones and organizing Syslog contents. This week's material includes two journal entries.
+
+[Lab 2.1: Standardizing Time Zones](https://github.com/AidanP017/Aidan-SEC-350/wiki/Lab-2%E2%80%901:-Standardizing-Time-Zones)
+
+[Lab 2.2: Syslog Organization on Log01](https://github.com/AidanP017/Aidan-SEC-350/wiki/Lab-2%E2%80%902:-Syslog-Organization-on-Log01)
