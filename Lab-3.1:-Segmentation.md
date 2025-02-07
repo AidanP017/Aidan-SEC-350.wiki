@@ -32,3 +32,14 @@ Then, configure the network information for the VM.
 5. Enter the desired IP address, subnet mask, default gateway, and DNS information.
 6. Click **OK** once done.
 
+You can now run the following commands to verify connectivity.
+
+![image](https://github.com/user-attachments/assets/53fda0f5-e525-4801-8196-c54789bb2cf8)
+***
+# Additional FW01 Configurations
+## NAT Source Rule for WKS01
+With the IP information established on WKS01, create an NAT source rule for traffic from MGMT to the WAN on FW01.
+
+```
+configure
+set nat source 
