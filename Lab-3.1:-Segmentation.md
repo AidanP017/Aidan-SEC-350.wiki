@@ -35,9 +35,74 @@ Then, configure the network information for the VM.
 You can now run the following commands to verify connectivity.
 
 ![image](https://github.com/user-attachments/assets/53fda0f5-e525-4801-8196-c54789bb2cf8)
+
+You should also be able to access the DMZ-based web server on web01 from wks01. 
+***
+# FW-MGMT Configuration
+Next, a new VM was configured. FW-MGMT will separate the main LAN production network from the systems used by administrators to manage this network (MGMT).
+
+To start, make sure that FW-MGMT is connected to the LAN and MGMT network adapters.
+
+![image](https://github.com/user-attachments/assets/8c3d84ce-ef9c-4a51-85b5-c6ebb66d2805)
+
+Boot up the VM and set the system hostname.
+
+```
+configure
+set system host-name fw-mgmt-aidan
+commit
+save
+exit
+```
+
+Then set the descriptions for eth0 and eth1 for the LAN and MGMT networks.
+
+```
+configure
+set interfaces ethernet eth0 description SEC350-LAN
+set interfaces ethernet eth1 description SEC350-MGMT
+commit
+save
+exit
+```
+
+Configure the IP addresses and subnet masks to associate with each network adapter.
+
+```
+configure
+set interfaces ethernet eth0 address 172.16.150.3/24
+set interfaces ethernet eth1 address 172.16.200.2/28
+commit
+save
+exit
+```
+
+Running the command ```show interfaces``` will allow you to verify the established configurations.
+
+![image](https://github.com/user-attachments/assets/5ecb8f97-26fb-4cc1-a9d4-9c98f4806dc4)
+
+Set the default gateway information.
+
+```
+configure
+set protocols static route 0.0.0.0/0 next-hop 172.16.150.2
+set system name-server 172.16.150.2
+commit
+save
+exit
+```
+
+This should allow you to ping google.com.
+
+![image](https://github.com/user-attachments/assets/20611c2a-f673-43a1-aed2-fd0a463229f9)
+
+* DNS forwarding rule needs to be created.
+* Source rule from MGMT to WAN needs to be created.
+
+
 ***
 # Additional FW01 Configurations
-## NAT Source Rule for WKS01
+## NAT Source Rule from MGMT to WAN
 With the IP information established on WKS01, create an NAT source rule for traffic from MGMT to the WAN on FW01.
 
 ```
