@@ -181,3 +181,25 @@ After completing these configurations, it should be possible to ping google.com 
 
 ![image](https://github.com/user-attachments/assets/a8dc7310-d208-4a99-beee-ff62f9baddf2)
 ***
+# Jump (Wazuh) Configuration
+After turning off Log01, connect Jump to the MGMT network and boot it. This VM will capture security relevant logs from systems that are configured.
+
+First, I edited the **/etc/netplan/00-installer-config.yaml** file with the appropriate network information.
+
+![image](https://github.com/user-attachments/assets/e87dc096-117e-493a-8f72-b0260b1a1db1)
+
+Then I ran the command ```sudo netplan apply``` to apply the changes.
+
+Next, I created a named user and added them to the sudoers group.
+
+```
+sudo adduser aidan
+sudo adduser aidan sudo
+```
+
+Then I set the hostname: ```hostnamectl set-hostname wazuh-aidan```
+
+From there, verify connectivity by pinging google.com and by ```curling``` your web server (Web01).
+
+![image](https://github.com/user-attachments/assets/d807affe-4b37-4b8a-88e8-7f664b2d702d)
+***
