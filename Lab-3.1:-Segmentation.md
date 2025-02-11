@@ -125,16 +125,59 @@ Boot up the VM and first create a named administrative user.
 8. Click **OK**.
 9. Click **Apply** and **OK**.
 
+Change the hostname for the VM.
 
+1. Go to **Settings > System > About**.
+2. Click **Rename this PC**.
+3. Enter the new hostname.
+4. Restart your VM.
 
+Lastly, configure the network information for the VM.
 
-
-
+1. Go to **Settings > Network & Internet**.
+2. Click **Change adapter options**.
+3. Right-click on your network (Ex: Ethernet0) and select **Properties**.
+4. Select **Internet Protocol Version 4 (TCP/IPv4)** and click on **Properties**.
+5. Enter the desired IP address, subnet mask, default gateway, and DNS information.
+6. Click **OK** once done.
 ***
 # Additional FW01 Configurations
 ## NAT Source Rule from MGMT to WAN
-With the IP information established on WKS01, create an NAT source rule for traffic from MGMT to the WAN on FW01.
+On FW01, I created an NAT rule for traffic from the MGMT to the WAN network.
 
 ```
 configure
-set nat source 
+set nat source rule 30 description "NAT FROM MGMT to WAN"
+set nat source rule 30 outbound-interface eth0
+set nat source rule 30 source address 172.16.200.0/28
+set nat source rule 30 translation address masquerade
+commit
+save
+```
+## RIP Configuration
+RIP was also enabled to simplify the routing from MGMT to LAN. Here, RIP was enabled on eth2(LAN) and advertised the DMZ Network.
+
+```
+configure
+set protocols rip interface eth2
+set protocols rip network 172.16.50.0/29
+commit
+save
+```
+***
+# Additional FW-MGMT Configurations
+## RIP Configuration
+On FW-MGMT, RIP was also configured in a similar manner but instead advertised the MGMT network.
+
+```
+configure
+set protocols rip interface eth0
+set protocols rip network '172.16.200.0/28'
+commit
+save
+```
+
+After completing these configurations, it should be possible to ping google.com on MGMT02.
+
+![image](https://github.com/user-attachments/assets/a8dc7310-d208-4a99-beee-ff62f9baddf2)
+***
