@@ -81,7 +81,7 @@ Running the command ```show interfaces``` will allow you to verify the establish
 
 ![image](https://github.com/user-attachments/assets/5ecb8f97-26fb-4cc1-a9d4-9c98f4806dc4)
 
-Set the default gateway information.
+Set the default gateway and name server information.
 
 ```
 configure
@@ -96,8 +96,38 @@ This should allow you to ping google.com.
 
 ![image](https://github.com/user-attachments/assets/20611c2a-f673-43a1-aed2-fd0a463229f9)
 
-* DNS forwarding rule needs to be created.
-* Source rule from MGMT to WAN needs to be created.
+Lastly, set up the DNS forwarding rule.
+
+```
+configure
+set service dns forwarding listen-address 172.16.200.2
+set service dns forwarding allow-from 172.16.200.0/28
+set service dns forwarding system
+commit
+save
+exit
+```
+***
+# MGMT02 Configuration
+Next was the configuration of MGMT02, a Windows server to be placed on our Management network.
+
+![image](https://github.com/user-attachments/assets/f878d638-c4be-4818-8b8b-0639dc5da150)
+
+Boot up the VM and first create a named administrative user.
+
+1. Go to **Add, edit, or remove other users**.
+2. Click **Add someone else to this PC**. This will take you to the **Local Users and Groups** page.
+3. In the **Users** directory, right-click to add a new user.
+4. Give it a username and password, then create the user.
+5. Right-click the new user and go to **Properties**.
+6. Under the **Member Of** tab, select **Add**.
+7. Enter the object name ```Administrators```. Then click **Check Names**; it should recognize the **Administrators** group.
+8. Click **OK**.
+9. Click **Apply** and **OK**.
+
+
+
+
 
 
 ***
