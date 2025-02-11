@@ -203,10 +203,23 @@ From there, verify connectivity by pinging google.com and by ```curling``` your 
 
 ![image](https://github.com/user-attachments/assets/d807affe-4b37-4b8a-88e8-7f664b2d702d)
 ***
-# 
+# Update Client Logging Configurations
+## Web01
+On Web01, remove the rsyslog drop-in configuration from **/etc/rsyslog.d**: ```sudo rm sec350.conf```
+## FW01
+Then on FW01, remove the syslog host (172.16.50.5) setting from the configurations.
 
+```
+configure
+delete system syslog host 172.16.50.5 facility authpriv level info
+commit
+save
+```
 
+From there, open a SSH session for Jump (Wazuh) on MGMT01 and verify proper configurations by pinging google.com and performing the below ```tracepath``` command.
 
 ![image](https://github.com/user-attachments/assets/d6b5a57a-db14-4b28-a94f-94cb97c6aea7)
-***
+
+Then, open a SSH session for Web01 and you should be able to ping Jump (Wazuh).
+
 ![image](https://github.com/user-attachments/assets/d4a1f77b-c6c3-40b4-bf97-0c6b6ba5498d)
