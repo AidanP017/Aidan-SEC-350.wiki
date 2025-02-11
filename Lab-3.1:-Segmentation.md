@@ -203,3 +203,10 @@ From there, verify connectivity by pinging google.com and by ```curling``` your 
 
 ![image](https://github.com/user-attachments/assets/d807affe-4b37-4b8a-88e8-7f664b2d702d)
 ***
+# 
+
+
+
+![image](https://github.com/user-attachments/assets/d6b5a57a-db14-4b28-a94f-94cb97c6aea7)
+***
+![image](https://github.com/user-attachments/assets/d4a1f77b-c6c3-40b4-bf97-0c6b6ba5498d)
