@@ -223,3 +223,16 @@ From there, open a SSH session for Jump (Wazuh) on MGMT01 and verify proper conf
 Then, open a SSH session for Web01 and you should be able to ping Jump (Wazuh).
 
 ![image](https://github.com/user-attachments/assets/d4a1f77b-c6c3-40b4-bf97-0c6b6ba5498d)
+***
+# Exporting the Firewall Configurations to GitHub
+Finally, I exported the firewall configurations for FW01 and FW-MGMT as of the end of week 3.
+
+On SSH sessions for both FW01 and FW-MGMT using MGMT01, enter the following command to obtain the desired information.
+
+```show configuration commands | grep -v "syslog global\|ntp\|login\|console\|config\|hw-id\|loopback\|conntrack"```
+
+From there, you can either use Git or copy the contents to your GitHub page from your VM.
+
+![image](https://github.com/user-attachments/assets/2bca9c2f-6e3f-4903-9e77-d936c140f76f)
+
+![image](https://github.com/user-attachments/assets/e5dc1271-3f74-460c-9681-b59410b4f994)
