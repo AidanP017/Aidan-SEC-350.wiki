@@ -40,3 +40,9 @@ From there, I went back to the **Agents** tab to ensure that the agent was succe
 
 ![image](https://github.com/user-attachments/assets/1ca55809-cc9f-4178-9863-2dcbd3cbdce3)
 ***
+# Security Event Monitoring
+Lastly, attempt to log in as an invalid user on Web01 until the connection is fully refused.
+
+Then on the Wazuh dashboard, go to the **Agents** tab and click on your Web01 agent. From there, go to the **Security Events** tab and scroll down the page. You should see documents for security alerts on Web01 that you can expand, including the failed login attempt.
+
+![image](https://github.com/user-attachments/assets/58da59e1-09b3-41d0-8714-2b264cc3fa75)
