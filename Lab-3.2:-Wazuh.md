@@ -12,3 +12,31 @@ Your dashboard should look like this.
 
 ![image](https://github.com/user-attachments/assets/49cf8224-aa4d-40d2-8209-4b06d5b67c4c)
 ***
+# Adding a Wazuh Agent on Web01
+Next, we added a Wazuh agent on Web01 by first navigating to **Management > Administration > Groups** by clicking the arrow next to the **Modules** tab.
+
+A new group called **linux** was added, which will contain the Web01 VM.
+
+![image](https://github.com/user-attachments/assets/f0d62a4b-21b3-48a9-8d36-4b60cca05e22)
+
+After this, navigate back to the **Agents** tab and deploy a new agent with the following information.
+
+```
+Package to download: Linux RPM amd64
+Server Address: 172.16.200.10
+Group: **linux**
+```
+
+From there, I used the provided command to install the agent on Web01. Then ran the following commands to start the agent and verify its status.
+
+```
+sudo systemctl daemon-reload
+sudo systemctl enable wazuh-agent
+sudo systemctl start wazuh-agent
+sudo systemctl status wazuh-agent
+```
+
+From there, I went back to the **Agents** tab to ensure that the agent was successfully added.
+
+![image](https://github.com/user-attachments/assets/1ca55809-cc9f-4178-9863-2dcbd3cbdce3)
+***
