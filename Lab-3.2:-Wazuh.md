@@ -4,7 +4,9 @@ In this lab, we experimented with Wazuh, a more modern logging system, to monito
 # Wazuh Installation on Jump
 To start, Wazuh was installed on our Jump VM using the below commands.
 
-```wget https://packages.wazuh.com/4.7/wazuh-install.sh && sudo bash ./wazuh-install.sh -a -i```
+```
+wget https://packages.wazuh.com/4.7/wazuh-install.sh && sudo bash ./wazuh-install.sh -a -i
+```
 
 After the installation script completes, you will be given a username and password to log in to the web interface. You can access the webpage by navigating to the IP address for your Jump VM in a browser.
 
@@ -24,7 +26,7 @@ After this, navigate back to the **Agents** tab and deploy a new agent with the 
 ```
 Package to download: Linux RPM amd64
 Server Address: 172.16.200.10
-Group: **linux**
+Group: linux
 ```
 
 From there, I used the provided command to install the agent on Web01. Then ran the following commands to start the agent and verify its status.
