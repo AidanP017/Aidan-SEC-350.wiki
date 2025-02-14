@@ -31,3 +31,6 @@ Week 2 covered material about logging with a main focus on standardizing time zo
 [Lab 2.1: Standardizing Time Zones](https://github.com/AidanP017/Aidan-SEC-350/wiki/Lab-2%E2%80%901:-Standardizing-Time-Zones)
 
 [Lab 2.2: Syslog Organization on Log01](https://github.com/AidanP017/Aidan-SEC-350/wiki/Lab-2%E2%80%902:-Syslog-Organization-on-Log01)
+
+### Week 4: Segmentation
+Week 4 covered material about controlling network flows via segmentation and introducing Wazuh to replace Log01. This week's material includes two journal entries.
