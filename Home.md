@@ -34,3 +34,7 @@ Week 2 covered material about logging with a main focus on standardizing time zo
 
 ### Week 4: Segmentation
 Week 4 covered material about controlling network flows via segmentation and introducing Wazuh to replace Log01. This week's material includes two journal entries.
+
+[Lab 3.1: Segmentation](https://github.com/AidanP017/Aidan-SEC-350/wiki/Lab-3.1:-Segmentation)
+
+[Lab 3.2: Wazuh](https://github.com/AidanP017/Aidan-SEC-350/wiki/Lab-3.2:-Wazuh)
