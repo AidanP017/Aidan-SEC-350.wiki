@@ -16,10 +16,9 @@ Before proceeding with the lab, I needed to verify that the following tasks coul
 
 ![image](https://github.com/user-attachments/assets/7888d73c-16df-44e1-b3dc-322171fcdb11)
 
-* WKS01 can browse to Wazuh
+* WKS01 can browse to Wazuh [Need to troubleshoot]
 
 ![image](https://github.com/user-attachments/assets/25051596-598d-4637-955d-0da2f30ed522)
-
 
 
 * A successful ping from Web01 to Wazuh
