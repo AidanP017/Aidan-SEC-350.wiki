@@ -16,7 +16,7 @@ Before proceeding with the lab, I needed to verify that the following tasks coul
 
 ![image](https://github.com/user-attachments/assets/7888d73c-16df-44e1-b3dc-322171fcdb11)
 
-* WKS01 can browse to Wazuh [Need to troubleshoot]
+* WKS01 can browse to Wazuh
 
 ![image](https://github.com/user-attachments/assets/79b42ac7-91d5-4313-80eb-ce123fe716b4)
 
