@@ -61,3 +61,36 @@ Attempt to ping Web01 from RW01. It should fail.
 Now, run the command ```tail -f /var/log/messages | grep WAN``` on FW01 and reattempt the same ping. You should get a similar failed message.
 
 ![image](https://github.com/user-attachments/assets/4d83ff66-69b1-441a-a0a8-b754373006d7)
+
+## Step 2: Allowing http Inbound
+Next, I allowed http traffic from the WAN to the DMZ-based Web01. First, I modified NAT source rule 10 on FW01.
+
+```
+set firewall name WAN-to-DMZ rule 10 action 'accept'
+set firewall name WAN-to-DMZ rule 10 destination address '172.16.50.3'
+set firewall name WAN-to-DMZ rule 10 destination port 80
+set firewall name WAN-to-DMZ rule 10 protocol tcp  
+set firewall name WAN-to-DMZ rule 10 description "Allow HTTP from WAN to DMZ"
+commit
+save
+```
+
+If I attempt to connect to Web01 via http, this should still fail.
+
+![image](https://github.com/user-attachments/assets/6281c02a-8f98-40c1-a60a-8d8f2ef08c01)
+
+You will see something like this on FW01 when re-running the ```tail -f /var/log/messages | grep WAN``` command.
+
+![image](https://github.com/user-attachments/assets/1b7f7c26-ec5d-4b07-ba73-93d477e2bfe4)
+
+## Step 3: Reestablishing Connections
+To reestablish these connections, I had to update my DMZ-to-WAN firewall rule to re-allow all connections.
+
+```
+set firewall name DMZ-to-WAN rule 1 action 'accept'	
+set firewall name DMZ-to-WAN rule 1 state establish 'enable'
+commit
+save
+```
+
+[resume on deliverable 2]
