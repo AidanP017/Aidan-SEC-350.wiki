@@ -18,8 +18,7 @@ Before proceeding with the lab, I needed to verify that the following tasks coul
 
 * WKS01 can browse to Wazuh [Need to troubleshoot]
 
-![image](https://github.com/user-attachments/assets/25051596-598d-4637-955d-0da2f30ed522)
-
+![image](https://github.com/user-attachments/assets/79b42ac7-91d5-4313-80eb-ce123fe716b4)
 
 * A successful ping from Web01 to Wazuh
 
