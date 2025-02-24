@@ -93,4 +93,17 @@ commit
 save
 ```
 
-[resume on deliverable 2]
+On Web01, navigate to the **/var/www/html** directory for your Apache server. Then edit the **index.html** to include your hostname. If not file is present, create it.
+
+```
+cd /var/www/html
+sudo vi index.html
+```
+
+![image](https://github.com/user-attachments/assets/a106078e-0420-4bc3-84e0-2e384e3d5b83)
+
+After doing this, restart Apache and navigate to Web01's IP address from a browser on RW01.
+
+![image](https://github.com/user-attachments/assets/c236a5f8-3039-4fbd-bcd2-f30256752e40)
+***
+## Step 4: DMZ and LAN Traffic Firewalls
