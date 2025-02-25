@@ -189,3 +189,27 @@ Verify connectivity by browsing to champlain.edu from WKS01.
 
 ![image](https://github.com/user-attachments/assets/1942baae-c73e-4488-ad7d-19c65fcf8d02)
 ***
+## Step 10: Configuring the LAN to DMZ Firewall
+Now, I created a firewall and assigned it to the appropriate zone policy to allow WKS01 to browse to Web01 and MGMT01 to SSH into anything on the DMZ network.
+
+```
+configure
+set firewall name LAN-to-DMZ rule 10 action 'accept'
+set firewall name LAN-to-DMZ rule 10 source address '172.16.150.0/24'
+set firewall name LAN-to-DMZ rule 10 destination address '172.16.50.3'
+set firewall name LAN-to-DMZ rule 10 protocol tcp
+set firewall name LAN-to-DMZ rule 10 destination port 80
+commit
+save
+```
+
+```
+set firewall name LAN-to-DMZ rule 20 action 'accept'
+set firewall name LAN-to-DMZ rule 20 source address '172.16.150.10'
+set firewall name LAN-to-DMZ rule 20 destination address '172.16.50.0/29'
+set firewall name LAN-to-DMZ rule 20 protocol tcp
+set firewall name LAN-to-DMZ rule 20 destination port 22
+commit
+save
+```
+***
