@@ -329,6 +329,10 @@ sudo reboot
 ```
 
 
+[Deliverable 8]
+![image](https://github.com/user-attachments/assets/b652623c-7d54-4ed4-8c77-ea742e1e5b54)
+
+![image](https://github.com/user-attachments/assets/da71bd05-fa71-4d5f-bbf4-c034e976d532)
 
 
 [Deliverable 9]
