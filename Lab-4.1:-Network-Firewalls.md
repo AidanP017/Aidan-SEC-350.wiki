@@ -356,3 +356,19 @@ Our firewalls and zones can also be checked on FW-MGMT to verify connectivity.
 Lastly, run an SSH test from MGMT01 on Web01 indicating it as a test. Check the **Security Events** tab of your Wazuh dashboard to verify your logs.
 
 ![image](https://github.com/user-attachments/assets/c12e7647-5e59-45f7-847b-5fcffa5937da)
+***
+# Troubleshooting
+One issue that I encountered was that I was initially unable to use the ```wget``` command to access Web01 on MGMT02. The reason for this error was because I did not configure any NAT source rules on FW-MGMT.
+
+To resolve this issue, I ran the following commands and created an NAT source rule for traffic from the MGMT to LAN networks on FW-MGMT.
+
+```
+configure
+set protocols static route 172.16.50.0/29 next-hop 172.16.150.2
+set nat source rule 10 description "NAT FROM MGMT to LAN"
+set nat source rule 10 outbound-interface eth0
+set nat source rule 10 source address 172.16.200.0/28
+set nat source rule 10 translation address masquerade
+commit
+save
+```
