@@ -105,7 +105,7 @@ sudo vi index.html
 After doing this, restart Apache and navigate to Web01's IP address from a browser on RW01.
 
 ![image](https://github.com/user-attachments/assets/c236a5f8-3039-4fbd-bcd2-f30256752e40)
-***
+
 ## Step 4: DMZ and LAN Traffic Firewalls
 Next, I created and linked default firewalls for LAN and DMZ to the zone policies.
 
@@ -120,14 +120,14 @@ set zone-policy zone DMZ from LAN firewall name LAN-to-DMZ
 commit
 save
 ```
-***
+
 ## Step 5: Wassup with Wazuh?
 Now, I had to figure out why Wazuh traffic was not operational between the DMZ and LAN (actually the MGMT network).
 
 Examine the logs for any drop messages for TCP ports 1514 or 1515.
 
 ![image](https://github.com/user-attachments/assets/c258eaad-46ef-403d-9786-96e2cba2b480)
-***
+
 ## Step 6: Allowing Wazuh Agent Communications
 Create a firewall rule that allows TCP ports 1514 and 1515 through the DMZ-to-LAN firewall.
 
@@ -141,7 +141,7 @@ set firewall name DMZ-to-LAN rule 25 description "Wazuh agent communications wit
 commit
 save
 ```
-***
+
 ## Step 7: Re-Allowing Established Wazuh Traffic
 Look for LAN-to-DMZ traffic that has been dropped and involves SPT=1514 or 1515; this represents a TCP connection. Re-allow established traffic back through the LAN-to-DMZ firewall.
 
@@ -156,7 +156,7 @@ save
 ```
 
 ![image](https://github.com/user-attachments/assets/3f0459b1-345e-4493-bf79-cdeca3d0a261)
-***
+
 ## Step 8: Configuring the LAN-to-WAN Firewall
 Next, I created a default LAN to WAN firewall and associated it with the proper zone policy.
 
@@ -169,7 +169,7 @@ set zone-policy zone WAN from LAN firewall name LAN-to-WAN
 commit
 save
 ```
-***
+
 ## Step 9: Configuring the WAN-to-LAN Firewall
 After this, I created a default WAN to LAN firewall and also associated it with the appropriate zone policy.
 
@@ -188,7 +188,7 @@ save
 Verify connectivity by browsing to champlain.edu from WKS01.
 
 ![image](https://github.com/user-attachments/assets/1942baae-c73e-4488-ad7d-19c65fcf8d02)
-***
+
 ## Step 10: Configuring the LAN to DMZ Firewall
 Now, I created a firewall and assigned it to the appropriate zone policy to allow WKS01 to browse to Web01 and MGMT01 to SSH into anything on the DMZ network.
 
@@ -212,7 +212,7 @@ set firewall name LAN-to-DMZ rule 20 destination port 22
 commit
 save
 ```
-***
+
 ## Step 11: Configuring the DMZ to LAN Firewall
 Create the DMZ to LAN firewall and configure it accordingly to allow established traffic back through.
 
@@ -285,4 +285,37 @@ set firewall name LAN-to-MGMT rule 1 state established 'enable'
 commit
 save
 ```
-***
+
+## Step 2: Configuring the MGMT-to-LAN Firewall
+Lastly, I created the MGMT-TO-LAN firewall.
+
+```
+configure
+set firewall name MGMT-to-LAN default-action drop
+set firewall name MGMT-to-LAN enable-default-log
+```
+
+Then I configured the following properties:
+
+* Allow MGMT to initiate any connection to the LAN.
+
+```
+set firewall name MGMT-to-LAN rule 10 action 'accept'
+set firewall name MGMT-to-LAN rule 10 destination address '172.16.150.0/24'
+```
+
+* Allow MGMT to initiate any connection to the DMZ.
+
+```
+set firewall name MGMT-to-LAN rule 20 action 'accept'
+set firewall name MGMT-to-LAN rule 20 destination address '172.16.50.0/29'
+```
+
+* Allow established traffic back again.
+
+```
+set zone-policy zone LAN from MGMT firewall name MGMT-to-LAN
+set firewall name MGMT-to-LAN rule 1 action 'accept'
+set firewall name MGMT-to-LAN rule 1 state established 'enable'
+```
+
