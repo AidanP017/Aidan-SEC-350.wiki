@@ -234,4 +234,38 @@ Attempt a failed SSH login to Web01 from MGMT01 and verify its occurrence from t
 ![image](https://github.com/user-attachments/assets/bdc12449-7a71-4bb7-bac8-c61f32a5bf73)
 ***
 # Task 2: Configuring FW-MGMT
-TBA
+For this task, I used the previous techniques to handle configurations of FW-MGMT.
+
+## Step 1: Configuring the LAN-to-MGMT Firewall
+First, I created the LAN-to-MGMT firewall.
+
+```
+configure
+set zone-policy zone LAN interface eth0
+set zone-policy zone MGMT interface eth1
+set firewall name LAN-to-MGMT default-action drop
+set firewall name LAN-to-MGMT enable-default-log
+```
+
+Then I configured the following properties:
+
+* Allow TCP ports 1514 and 1515 from the LAN to Wazuh server.
+
+```
+set firewall name LAN-to-MGMT rule 10 action 'accept'
+set firewall name LAN-to-MGMT rule 10 destination address '172.16.200.10'
+set firewall name LAN-to-MGMT rule 10 protocol tcp
+set firewall name LAN-to-MGMT rule 10 destination port 1514,1515
+```
+
+* Allow TCP port 443 from MGMT01 on the LAN to Wazuh server.
+
+```
+set firewall name LAN-to-MGMT rule 20 action 'accept'
+set firewall name LAN-to-MGMT rule 20 destination address '172.16.200.10'
+set firewall name LAN-to-MGMT rule 20 protocol tcp
+set firewall name LAN-to-MGMT rule 20 destination port 443
+```
+
+* Allow TCP port 22 from MGMT01 on the LAN to Wazuh server.
+* Allow established traffic back through the related firewall.
