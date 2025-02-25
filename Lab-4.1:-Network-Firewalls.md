@@ -327,3 +327,18 @@ In order to refresh connections, I needed to run these commands on both firewall
 sudo conntrack -F
 sudo reboot
 ```
+
+
+
+
+[Deliverable 9]
+![image](https://github.com/user-attachments/assets/7b874d1b-e299-45d5-b99c-a43aac3d1a59)
+
+[Deliverable 10]
+![image](https://github.com/user-attachments/assets/0e04bbbd-ab0a-4687-a1ab-15351b4a43ad)
+
+[Deliverable 11]
+![image](https://github.com/user-attachments/assets/8646ec1d-0574-4d71-a7f4-4374dd62b132)
+
+[Deliverable 12]
+![image](https://github.com/user-attachments/assets/c12e7647-5e59-45f7-847b-5fcffa5937da)
