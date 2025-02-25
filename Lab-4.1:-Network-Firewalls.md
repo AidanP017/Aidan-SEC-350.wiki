@@ -328,14 +328,19 @@ sudo conntrack -F
 sudo reboot
 ```
 
+## Connectivity Testing
+If the above configurations were performed correctly, MGMT02 should be able to connect to the DMZ network referencing the below screenshots.
 
-[Deliverable 8]
+* ```wget``` command to access Web01
+
 ![image](https://github.com/user-attachments/assets/b652623c-7d54-4ed4-8c77-ea742e1e5b54)
+
+* ```ping``` command to communicate with MGMT01 but not outside sources like champlain.edu.
 
 ![image](https://github.com/user-attachments/assets/da71bd05-fa71-4d5f-bbf4-c034e976d532)
 
+##
 
-[Deliverable 9]
 ![image](https://github.com/user-attachments/assets/7b874d1b-e299-45d5-b99c-a43aac3d1a59)
 
 [Deliverable 10]
