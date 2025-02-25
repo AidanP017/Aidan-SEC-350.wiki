@@ -268,4 +268,21 @@ set firewall name LAN-to-MGMT rule 20 destination port 443
 ```
 
 * Allow TCP port 22 from MGMT01 on the LAN to Wazuh server.
+
+```
+set firewall name LAN-to-MGMT rule 30 action 'accept'
+set firewall name LAN-to-MGMT rule 30 destination address '172.16.200.10'
+set firewall name LAN-to-MGMT rule 30 protocol tcp
+set firewall name LAN-to-MGMT rule 30 destination port 22
+```
+
 * Allow established traffic back through the related firewall.
+
+```
+set zone-policy zone MGMT from LAN firewall name LAN-to-MGMT
+set firewall name LAN-to-MGMT rule 1 action 'accept'
+set firewall name LAN-to-MGMT rule 1 state established 'enable'
+commit
+save
+```
+***
