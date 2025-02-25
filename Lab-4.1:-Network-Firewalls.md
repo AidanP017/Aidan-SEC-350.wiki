@@ -107,3 +107,18 @@ After doing this, restart Apache and navigate to Web01's IP address from a brows
 ![image](https://github.com/user-attachments/assets/c236a5f8-3039-4fbd-bcd2-f30256752e40)
 ***
 ## Step 4: DMZ and LAN Traffic Firewalls
+Next, I created and linked default firewalls for LAN and DMZ to the zone policies.
+
+```
+configure
+set firewall name LAN-to-DMZ default-action drop
+set firewall name DMZ-to-LAN default-action drop
+set firewall name LAN-to-DMZ enable-default-log 
+set firewall name DMZ-to-LAN enable-default-log
+set zone-policy zone LAN from DMZ firewall name DMZ-to-LAN 
+set zone-policy zone DMZ from LAN firewall name LAN-to-DMZ 
+commit
+save
+```
+***
+## Step 5: Wassup with Wazuh?
