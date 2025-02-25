@@ -157,3 +157,16 @@ save
 
 ![image](https://github.com/user-attachments/assets/3f0459b1-345e-4493-bf79-cdeca3d0a261)
 ***
+## Step 8: Configuring the LAN-to-WAN Firewall
+Next, I created a default LAN to WAN firewall and associated it with the proper zone policy.
+
+```
+configure
+set firewall name LAN-to-WAN default-action drop
+set firewall name LAN-to-WAN enable-default-log
+set firewall name LAN-to-WAN rule 1 action 'accept'
+set zone-policy zone WAN from LAN firewall name LAN-to-WAN
+commit
+save
+```
+***
