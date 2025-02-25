@@ -122,3 +122,24 @@ save
 ```
 ***
 ## Step 5: Wassup with Wazuh?
+Now, I had to figure out why Wazuh traffic was not operational between the DMZ and LAN (actually the MGMT network).
+
+Examine the logs for any drop messages for TCP ports 1514 or 1515.
+
+![image](https://github.com/user-attachments/assets/c258eaad-46ef-403d-9786-96e2cba2b480)
+***
+## Step 6: Allowing Wazuh Agent Communications
+Create a firewall rule that allows TCP ports 1514 and 1515 through the DMZ-to-LAN firewall.
+
+```
+configure
+set firewall name DMZ-to-LAN rule 25 action 'accept'
+set firewall name DMZ-to-LAN rule 25 destination address '172.16.200.10'
+set firewall name DMZ-to-LAN rule 25 destination port 1514,1515
+set firewall name DMZ-to-LAN rule 25 protocol tcp  
+set firewall name DMZ-to-LAN rule 25 description "Wazuh agent communications with Wazuh server"
+commit
+save
+```
+***
+## Step 7: Re-Allowing Established Wazuh Traffic
