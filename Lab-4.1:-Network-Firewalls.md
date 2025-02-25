@@ -339,15 +339,20 @@ If the above configurations were performed correctly, MGMT02 should be able to c
 
 ![image](https://github.com/user-attachments/assets/da71bd05-fa71-4d5f-bbf4-c034e976d532)
 
-##
+Our firewalls and zones can also be checked on FW-MGMT to verify connectivity.
+
+* ```show zone``` command
 
 ![image](https://github.com/user-attachments/assets/7b874d1b-e299-45d5-b99c-a43aac3d1a59)
 
-[Deliverable 10]
+* ```show firewall name LAN-to-MGMT``` command
+
 ![image](https://github.com/user-attachments/assets/0e04bbbd-ab0a-4687-a1ab-15351b4a43ad)
 
-[Deliverable 11]
+* ```show firewall name MGMT-to-LAN``` command
+
 ![image](https://github.com/user-attachments/assets/8646ec1d-0574-4d71-a7f4-4374dd62b132)
 
-[Deliverable 12]
+Lastly, run an SSH test from MGMT01 on Web01 indicating it as a test. Check the **Security Events** tab of your Wazuh dashboard to verify your logs.
+
 ![image](https://github.com/user-attachments/assets/c12e7647-5e59-45f7-847b-5fcffa5937da)
