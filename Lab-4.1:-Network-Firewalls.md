@@ -213,3 +213,19 @@ commit
 save
 ```
 ***
+## Step 11: Configuring the DMZ to LAN Firewall
+Create the DMZ to LAN firewall and configure it accordingly to allow established traffic back through.
+
+```
+configure
+set firewall name DMZ-to-LAN rule 1 action 'accept'
+set firewall name DMZ-to-LAN rule 1 state establish 'enable'
+set firewall name DMZ-to-LAN rule 1 state related 'enable'
+commit
+save
+```
+
+Verify connectivity by navigating to Web01's IP address on WKS01.
+
+![image](https://github.com/user-attachments/assets/269aa33b-dfcf-45c4-906e-3b5c8edc0cd4)
+***
