@@ -143,3 +143,17 @@ save
 ```
 ***
 ## Step 7: Re-Allowing Established Wazuh Traffic
+Look for LAN-to-DMZ traffic that has been dropped and involves SPT=1514 or 1515; this represents a TCP connection. Re-allow established traffic back through the LAN-to-DMZ firewall.
+
+![image](https://github.com/user-attachments/assets/7f63e425-77f8-48af-a78b-6d8a6c33f531)
+
+```
+configure
+set firewall name LAN-to-DMZ rule 1 action 'accept'
+set firewall name LAN-to-DMZ rule 1 state establish 'enable'
+commit
+save
+```
+
+![image](https://github.com/user-attachments/assets/3f0459b1-345e-4493-bf79-cdeca3d0a261)
+***
