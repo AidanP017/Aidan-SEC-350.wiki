@@ -317,5 +317,13 @@ set firewall name MGMT-to-LAN rule 20 destination address '172.16.50.0/29'
 set zone-policy zone LAN from MGMT firewall name MGMT-to-LAN
 set firewall name MGMT-to-LAN rule 1 action 'accept'
 set firewall name MGMT-to-LAN rule 1 state established 'enable'
+commit
+save
 ```
 
+In order to refresh connections, I needed to run these commands on both firewall VMs.
+
+```
+sudo conntrack -F
+sudo reboot
+```
