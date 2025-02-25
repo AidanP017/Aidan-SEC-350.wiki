@@ -170,3 +170,22 @@ commit
 save
 ```
 ***
+## Step 9: Configuring the WAN-to-LAN Firewall
+After this, I created a default WAN to LAN firewall and also associated it with the appropriate zone policy.
+
+```
+configure
+set firewall name WAN-to-LAN default-action drop
+set firewall name WAN-to-LAN enable-default-log
+set firewall name WAN-to-LAN rule 10 action 'accept'
+set firewall name WAN-to-LAN rule 10 state established 'enable'
+set firewall name WAN-to-LAN rule 10 state related 'enable'
+set zone-policy zone LAN from WAN firewall name WAN-to-LAN
+commit
+save
+```
+
+Verify connectivity by browsing to champlain.edu from WKS01.
+
+![image](https://github.com/user-attachments/assets/1942baae-c73e-4488-ad7d-19c65fcf8d02)
+***
