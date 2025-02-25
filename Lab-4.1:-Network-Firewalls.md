@@ -233,3 +233,5 @@ Attempt a failed SSH login to Web01 from MGMT01 and verify its occurrence from t
 
 ![image](https://github.com/user-attachments/assets/bdc12449-7a71-4bb7-bac8-c61f32a5bf73)
 ***
+# Task 2: Configuring FW-MGMT
+TBA
