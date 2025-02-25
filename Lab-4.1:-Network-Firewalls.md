@@ -228,4 +228,8 @@ save
 Verify connectivity by navigating to Web01's IP address on WKS01.
 
 ![image](https://github.com/user-attachments/assets/269aa33b-dfcf-45c4-906e-3b5c8edc0cd4)
+
+Attempt a failed SSH login to Web01 from MGMT01 and verify its occurrence from the Wazuh dashboard.
+
+![image](https://github.com/user-attachments/assets/bdc12449-7a71-4bb7-bac8-c61f32a5bf73)
 ***
