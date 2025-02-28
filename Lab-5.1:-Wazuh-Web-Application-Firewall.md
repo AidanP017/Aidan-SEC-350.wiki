@@ -43,7 +43,14 @@ Then run the following commands to verify that Mod Security was loaded.
 
 ![image](https://github.com/user-attachments/assets/ea9dad24-008f-4352-8cc4-b74cfa9d51f3)
 ***
-# 
+# Testing Mod Security
+On RW01, use the ```curl``` command to access Web01 by its IP address.
+
+![image](https://github.com/user-attachments/assets/4f74ec5e-dd9b-4b19-b8c2-84c8ad17a575)
+
+
+
+***
 # Troubleshooting
 I was unable to use the ```curl``` command to access Web01 from RW01. This issue was because I did not have **curl** installed, but I was also not able to update my packages since my repository keys were expired. To fix this error, I ran the following command.
 
