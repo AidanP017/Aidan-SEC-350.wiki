@@ -43,3 +43,12 @@ Then run the following commands to verify that Mod Security was loaded.
 
 ![image](https://github.com/user-attachments/assets/ea9dad24-008f-4352-8cc4-b74cfa9d51f3)
 ***
+# 
+# Troubleshooting
+I was unable to use the ```curl``` command to access Web01 from RW01. This issue was because I did not have **curl** installed, but I was also not able to update my packages since my repository keys were expired. To fix this error, I ran the following command.
+
+```
+sudo wget -qO - https://dl.google.com/linux/linux_signing_key.pub | sudo tee /etc/apt/trusted.gpg.d/google.asc >/dev/null
+```
+
+Then I ran ```sudo apt update``` and ```sudo apt-get install curl```. I was now able to update the packages and install **curl**.
