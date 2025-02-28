@@ -26,7 +26,7 @@ Week 1 covered introductory material as well as routing and Demilitarized Zone (
 [Lab 1.1.2: Syslog Setup](https://github.com/AidanP017/Aidan-SEC-350/wiki/Lab-1.1.2:-Syslog-Setup)
 
 ### Weeks 2 + 3: Logging
-Week 2 covered material about logging with a main focus on standardizing time zones and organizing Syslog contents. This week's material includes two journal entries.
+Weeks 2 and 3 covered material about logging with a main focus on standardizing time zones and organizing Syslog contents. The material for these weeks includes two journal entries.
 
 [Lab 2.1: Standardizing Time Zones](https://github.com/AidanP017/Aidan-SEC-350/wiki/Lab-2.1:-Standardizing-Time-Zones)
 
@@ -38,3 +38,8 @@ Week 4 covered material about controlling network flows via segmentation and int
 [Lab 3.1: Segmentation](https://github.com/AidanP017/Aidan-SEC-350/wiki/Lab-3.1:-Segmentation)
 
 [Lab 3.2: Wazuh](https://github.com/AidanP017/Aidan-SEC-350/wiki/Lab-3.2:-Wazuh)
+
+## Weeks 5 + 6: Network Firewalls
+Weeks 5 and 6 covered material about configuring zone-based network firewalls to secure access to Web01 and establish positive security controls. The material for these weeks includes one journal entry.
+
+[Lab 4.1: Network Firewalls](https://github.com/AidanP017/Aidan-SEC-350/wiki/Lab-4.1:-Network-Firewalls)
