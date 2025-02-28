@@ -71,3 +71,4 @@ commit
 save
 ```
 
+Re-enabling this rule allowed me to ping google.com and access outside of the network on Web01.
