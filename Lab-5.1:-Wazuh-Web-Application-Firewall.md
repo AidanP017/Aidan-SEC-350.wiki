@@ -22,7 +22,9 @@ save
 # Mod Security Installation
 On Web01, install Mod Security.
 
-```sudo yum install mod_security mod_security_crs php php-common php-opcache php-cli php-gd php-curl php-mysqlnd -y```
+```
+sudo yum install mod_security mod_security_crs php php-common php-opcache php-cli php-gd php-curl php-mysqlnd -y
+```
 
 When the installation completes, remove rule 999 created on FW01.
 
