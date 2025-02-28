@@ -19,3 +19,25 @@ commit
 save
 ```
 ***
+# Mod Security Installation
+On Web01, install Mod Security.
+
+```sudo yum install mod_security mod_security_crs php php-common php-opcache php-cli php-gd php-curl php-mysqlnd -y```
+
+When the installation completes, remove rule 999 created on FW01.
+
+```
+configure
+set firewall name DMZ-to-WAN rule 999 disable
+commit
+save
+```
+
+Restart Apache: ```systemctl restart httpd```
+
+Then run the following commands to verify that Mod Security was loaded.
+
+![image](https://github.com/user-attachments/assets/16d1d7a5-af9c-41e6-856d-5a24a467e4f7)
+
+![image](https://github.com/user-attachments/assets/ea9dad24-008f-4352-8cc4-b74cfa9d51f3)
+***
