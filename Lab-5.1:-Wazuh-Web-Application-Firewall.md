@@ -52,6 +52,7 @@ On RW01, use the ```curl``` command to access Web01 by its IP address.
 
 ***
 # Troubleshooting
+## Unable to install **curl** on RW01
 I was unable to use the ```curl``` command to access Web01 from RW01. This issue was because I did not have **curl** installed, but I was also not able to update my packages since my repository keys were expired. To fix this error, I ran the following command.
 
 ```
@@ -59,3 +60,14 @@ sudo wget -qO - https://dl.google.com/linux/linux_signing_key.pub | sudo tee /et
 ```
 
 Then I ran ```sudo apt update``` and ```sudo apt-get install curl```. I was now able to update the packages and install **curl**.
+
+## Unable to obtain web contents on Web01
+I was also unable to obtain web contents on Web01. This issue was because disabling rule 999 on FW01 blocked out outside traffic to Web01. In order to fix this issue, I re-enabled rule 999 on FW01 using the following commands.
+
+```
+configure
+delete firewall name DMZ-to-WAN rule 999 disable
+commit
+save
+```
+
