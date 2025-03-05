@@ -62,10 +62,13 @@ On the other hand, running the command ```cat /etc/passwd``` in the web shell de
 
 ![image](https://github.com/user-attachments/assets/eef21a81-949a-49a4-bf3c-0e96336f6632)
 
+Apache should pick up on the error and log it.
+
+![image](https://github.com/user-attachments/assets/2b5446f5-490b-430e-a993-d3c945759b5a)
+
 Wazuh should also pick up on the error and log it.
 
-![image](https://github.com/user-attachments/assets/f65d141c-9b99-4184-89b0-5b12ff927782)
-
+![image](https://github.com/user-attachments/assets/0c2ac39d-87d4-4b55-9656-f55235d03ab2)
 ***
 # Troubleshooting
 ## Unable to install **curl** on RW01
