@@ -64,7 +64,7 @@ On the other hand, running the command ```cat /etc/passwd``` in the web shell de
 
 Wazuh should also pick up on the error and log it.
 
-![image](https://github.com/user-attachments/assets/701e10f0-d964-45f3-9883-70375ae52603)
+![image](https://github.com/user-attachments/assets/f65d141c-9b99-4184-89b0-5b12ff927782)
 
 ***
 # Troubleshooting
