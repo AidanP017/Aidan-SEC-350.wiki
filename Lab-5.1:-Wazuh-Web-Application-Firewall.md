@@ -57,6 +57,11 @@ Then I changed the extension of the **index.html** file to **index.htm**, remove
 On RW01, I ran the command ```/sbin/ifconfig``` on the **shell.php** file to execute remote code.
 
 ![image](https://github.com/user-attachments/assets/7f08da07-d4df-44de-9ad6-775d935adbb2)
+
+On the other hand, running the command ```cat /etc/passwd``` in the web shell denied access. 
+
+![image](https://github.com/user-attachments/assets/eef21a81-949a-49a4-bf3c-0e96336f6632)
+
 ***
 # Troubleshooting
 ## Unable to install **curl** on RW01
