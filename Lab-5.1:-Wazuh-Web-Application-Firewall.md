@@ -62,6 +62,10 @@ On the other hand, running the command ```cat /etc/passwd``` in the web shell de
 
 ![image](https://github.com/user-attachments/assets/eef21a81-949a-49a4-bf3c-0e96336f6632)
 
+Wazuh should also pick up on the error and log it.
+
+![image](https://github.com/user-attachments/assets/701e10f0-d964-45f3-9883-70375ae52603)
+
 ***
 # Troubleshooting
 ## Unable to install **curl** on RW01
