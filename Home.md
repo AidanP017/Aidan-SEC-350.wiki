@@ -44,7 +44,7 @@ Weeks 5 and 6 covered material about configuring zone-based network firewalls to
 
 [Lab 4.1: Network Firewalls](https://github.com/AidanP017/Aidan-SEC-350/wiki/Lab-4.1:-Network-Firewalls)
 
-### Weeks 7 + 8: Wazuh Web Application Firewalls
-Weeks 7 and 8 covered material about configuring web application firewalls (WAFs) and integrating them with Wazuh to track and log events. The material for these weeks includes one journal entry.
+### Week 7: Wazuh Web Application Firewalls
+Week 7 covered material about configuring web application firewalls (WAFs) and integrating them with Wazuh to track and log events. This week's material includes one journal entry.
 
 [Lab 5.1: Wazuh Web Application Firewalls](https://github.com/AidanP017/Aidan-SEC-350/wiki/Lab-5.1:-Wazuh-Web-Application-Firewall)
