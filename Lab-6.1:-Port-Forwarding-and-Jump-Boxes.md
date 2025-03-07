@@ -27,3 +27,12 @@ On RW01, **curl** the WAN/eth0 on FW01 and it should return the **index.html** c
 
 ![image](https://github.com/user-attachments/assets/d3e11ff4-e08a-4d5c-a351-80cbf2a26afd)
 ***
+# The Jump Box
+I modified Log01 to be my jump box as an initial access point for remote administration.
+
+Using **nmtui** and the command ```hostnamectl set-hostname [hostname]```, I changed the IP address to 172.16.50.4 and changed the hostname to **jump-aidan**. Remember to deactivate and reactivate the connection through **nmtui** to refresh the changes.
+
+Afterward, I verified the change to my IP address and that I could **curl** Web01.
+
+![image](https://github.com/user-attachments/assets/0aa54bb3-1bf9-40d2-94ab-b4e17e5d2853)
+**
