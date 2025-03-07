@@ -8,3 +8,22 @@ To start, remove the static route from RW01 that corresponds to the DMZ network.
 
 ![image](https://github.com/user-attachments/assets/ab6c5b12-df88-49cd-b4ff-d812b8adea4f)
 ***
+# Port Forwarding
+On FW01, I added an NAT destination rule to forward any traffic on port 80 coming to our firewall's WAN/eth0 interface to Web01.
+
+```
+configure
+set nat destination rule 10 description 'HTTP --> Web01'
+set nat destination rule 10 inbound-interface 'eth0'
+set nat destination rule 10 protocol 'tcp'
+set nat destination rule 10 destination port '80'
+set nat destination rule 10 translation address '172.16.50.3'
+set nat destination rule 10 translation port '80'
+commit
+save
+```
+
+On RW01, **curl** the WAN/eth0 on FW01 and it should return the **index.html** contents of Web01.
+
+![image](https://github.com/user-attachments/assets/d3e11ff4-e08a-4d5c-a351-80cbf2a26afd)
+***
