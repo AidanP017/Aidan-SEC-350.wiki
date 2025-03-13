@@ -35,4 +35,16 @@ Using **nmtui** and the command ```hostnamectl set-hostname [hostname]```, I cha
 Afterward, I verified the change to my IP address and that I could **curl** Web01.
 
 ![image](https://github.com/user-attachments/assets/0aa54bb3-1bf9-40d2-94ab-b4e17e5d2853)
-**
+***
+# Firewalls and SSH
+On FW01, I adjusted my firewall rules from LAN-TO-DMZ so MGMT01 can SSH into any server on the DMZ. FW01 should only listen for SSH on the LAN interface (172.16.150.2) and not on all interfaces (0.0.0.0/0).
+
+```
+configure
+delete service ssh listen-address '0.0.0.0'
+set service ssh listen-address 172.16.150.2
+commit
+save
+```
+***
+# 
