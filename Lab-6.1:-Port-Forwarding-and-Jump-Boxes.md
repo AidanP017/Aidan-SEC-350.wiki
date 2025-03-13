@@ -47,4 +47,14 @@ commit
 save
 ```
 ***
-# 
+# SSH Key Generation on RW01
+On RW01, generate a key pair exclusively for SSH access to Jump with a passphrase.
+
+```
+ssh-keygen -t rsa -C "jump-aidan"
+cd /home/aidan/.ssh
+ls
+```
+
+![image](https://github.com/user-attachments/assets/4ce1e11f-11f5-4fe5-a1ae-5ba26c421140)
+
