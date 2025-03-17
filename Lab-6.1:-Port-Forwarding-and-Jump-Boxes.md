@@ -28,17 +28,17 @@ On RW01, **curl** the WAN/eth0 on FW01 and it should return the **index.html** c
 ![image](https://github.com/user-attachments/assets/d3e11ff4-e08a-4d5c-a351-80cbf2a26afd)
 ***
 # The Jump Box
-I modified Jump (Wazuh) to be my jump box as an initial access point for remote administration.
+I modified Log01 to be my jump box as an initial access point for remote administration.
 
 I changed the network adapter to DMZ before proceeding with the configurations.
 
-Editing the Netplan file (**/etc/netplan/00-installer-config.yaml**) and using the command ```hostnamectl set-hostname [hostname]```, I changed the IP address to 172.16.50.4 and changed the hostname to **jump-aidan**. Remember to apply the changes by running ```sudo netplan apply```.
+Using **nmtui** and the command ```hostnamectl set-hostname [hostname]```, I changed the IP address to 172.16.50.4 and changed the hostname to **jump-aidan**. Remember to deactivate and reactivate the connection to refresh the changes.
 
 ![image](https://github.com/user-attachments/assets/5d8241af-9dd9-42fd-bc69-35e4da365673)
 
 Afterward, I verified my new IP address and attempted to ```curl``` my web server.
 
-![image](https://github.com/user-attachments/assets/50515d60-676b-4999-9262-f0fdac5c3dfe)
+![image](https://github.com/user-attachments/assets/d2854cd3-cefd-416c-97d6-c141bbf665bb)
 ***
 # Firewalls and SSH
 On FW01, I adjusted my firewall rules from LAN-TO-DMZ so MGMT01 can SSH into any server on the DMZ. FW01 should only listen for SSH on the LAN interface (172.16.150.2) and not on all interfaces (0.0.0.0/0).
