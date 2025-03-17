@@ -67,4 +67,45 @@ Before copying the public key over to RW01, I verified that I could SSH into RW0
 Then I copied the public key from RW01 to Log01 and saved it in the **/home** directory.
 
 ![image](https://github.com/user-attachments/assets/3aaf0525-2e0b-498e-b36f-c3095608a91b)
+***
+# Passwordless User Creation on Log01
+On Log01, I created a passwordless user called **aidan.jump** and created a directory to store the public key.
 
+```
+sudo useradd -m -d /home/aidan.jump -s /bin/bash aidan.jump
+sudo mkdir /home/aidan.jump/.ssh
+```
+
+After doing so, I copied the public key to a file called **authorized_keys** in the directory I created.
+
+```sudo cp /home/id_rsa.pub /home/aidan.jump/.ssh/authorized_keys```
+
+Then I edited the permissions for the directory and file so I could make changes.
+
+```
+sudo chmod 700 /home/aidan.jump/.ssh
+sudo chmod 600 /home/aidan.jump/.ssh/authorized_keys
+```
+
+In the **/etc/ssh/sshd_config** file, I uncommented the following line to enable public key authentication.
+
+![image](https://github.com/user-attachments/assets/4715e19a-598b-4209-8e0e-5a0210c3c0f5)
+
+Lastly, I restarted the SSH service: ```sudo systemctl restart sshd```
+***
+# Additional FW01 Configurations
+## Port Forward Rule
+On FW01, I created a port forward rule for TCP connections on port 22 (SSH) to Jump (Log01).
+
+```
+set firewall name WAN-to-DMZ rule 22 action accept
+set firewall name WAN-to-DMZ rule 22 description "Port Forward Rule for TCP/22 to Jump"
+set firewall name WAN-to-DMZ rule 22 protocol tcp
+set firewall name WAN-to-DMZ rule 22 destination port 22
+set firewall name WAN-to-DMZ rule 22 destination address 172.16.50.4
+```
+
+## SSH to Jump Rule
+Then I created a rule that would allow SSH connections to Jump.
+
+```
