@@ -109,3 +109,18 @@ set firewall name WAN-to-DMZ rule 22 destination address 172.16.50.4
 Then I created a rule that would allow SSH connections to Jump.
 
 ```
+set nat destination rule 22 description "SSH from WAN to Jump"
+set nat destination rule 22 inbound-interface eth0
+set nat destination rule 22 protocol tcp
+set nat destination rule 22 destination port 22
+set nat destination rule 22 translation address 172.16.50.4
+commit
+save
+```
+
+
+
+
+# Troubleshooting
+
+```set nat destination rule 22 translation port '22'```
