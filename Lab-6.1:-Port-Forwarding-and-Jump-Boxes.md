@@ -34,8 +34,6 @@ I changed the network adapter to DMZ before proceeding with the configurations.
 
 Using **nmtui** and the command ```hostnamectl set-hostname [hostname]```, I changed the IP address to 172.16.50.4 and changed the hostname to **jump-aidan**. Remember to deactivate and reactivate the connection to refresh the changes.
 
-![image](https://github.com/user-attachments/assets/5d8241af-9dd9-42fd-bc69-35e4da365673)
-
 Afterward, I verified my new IP address and attempted to ```curl``` my web server.
 
 ![image](https://github.com/user-attachments/assets/d2854cd3-cefd-416c-97d6-c141bbf665bb)
