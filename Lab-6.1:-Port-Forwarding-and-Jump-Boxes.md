@@ -60,3 +60,11 @@ ls
 
 ![image](https://github.com/user-attachments/assets/4ce1e11f-11f5-4fe5-a1ae-5ba26c421140)
 
+Before copying the public key over to RW01, I verified that I could SSH into RW01 from Log01.
+
+![image](https://github.com/user-attachments/assets/df358abc-279a-40a5-a478-09e92e6be2b3)
+
+Then I copied the public key from RW01 to Log01 and saved it in the **/home** directory.
+
+![image](https://github.com/user-attachments/assets/3aaf0525-2e0b-498e-b36f-c3095608a91b)
+
