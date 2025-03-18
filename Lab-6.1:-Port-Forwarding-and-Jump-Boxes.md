@@ -13,12 +13,12 @@ On FW01, I added an NAT destination rule to forward any traffic on port 80 comin
 
 ```
 configure
-set nat destination rule 10 description 'HTTP --> Web01'
-set nat destination rule 10 inbound-interface 'eth0'
-set nat destination rule 10 protocol 'tcp'
-set nat destination rule 10 destination port '80'
-set nat destination rule 10 translation address '172.16.50.3'
-set nat destination rule 10 translation port '80'
+set nat destination rule 10 description "HTTP --> Web01"
+set nat destination rule 10 inbound-interface eth0
+set nat destination rule 10 protocol tcp
+set nat destination rule 10 destination port 80
+set nat destination rule 10 translation address 172.16.50.3
+set nat destination rule 10 translation port 80
 commit
 save
 ```
@@ -118,10 +118,11 @@ commit
 save
 ```
 
+After adding these rules, I navigated to the **/home/aidan/.ssh** directory on RW01 and ran the following command to open an SSH session from Web01 to my FW01's eth0 address.
 
+![image](https://github.com/user-attachments/assets/0cd1fc36-8063-464b-9053-2b7740280d9a)
 
 
 # Troubleshooting
 
-```set nat destination rule 22 translation port '22'```
 ```sudo yum remove rsyslog -y```
