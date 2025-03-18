@@ -121,8 +121,11 @@ save
 After adding these rules, I navigated to the **/home/aidan/.ssh** directory on RW01 and ran the following command to open an SSH session from Web01 to my FW01's eth0 address.
 
 ![image](https://github.com/user-attachments/assets/0cd1fc36-8063-464b-9053-2b7740280d9a)
+***
+# Creating an Account for the Internal Admin
+By this point, I had a remote unprivileged passwordless user called **aidan-jump** and a privileged (sudo) user called **aidan**. I verified my work using the below commands. The asterisk in the output of the third command should indicate that no password entry exists in **/etc/shadow** for **aidan-jump**.
 
-
+![image](https://github.com/user-attachments/assets/300a145f-2014-4821-9c74-23e02a9331da)
 # Troubleshooting
 
 ```sudo yum remove rsyslog -y```
