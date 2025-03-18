@@ -53,7 +53,7 @@ save
 On RW01, generate a key pair exclusively for SSH access to Jump with a passphrase.
 
 ```
-ssh-keygen -t rsa -C "jump-aidan"
+ssh-keygen -t rsa -C "Aidan-SEC350"
 cd /home/aidan/.ssh
 ls
 ```
@@ -69,22 +69,22 @@ Then I copied the public key from RW01 to Log01 and saved it in the **/home** di
 ![image](https://github.com/user-attachments/assets/3aaf0525-2e0b-498e-b36f-c3095608a91b)
 ***
 # Passwordless User Creation on Log01
-On Log01, I created a passwordless user called **aidan.jump** and created a directory to store the public key.
+On Log01, I created a passwordless user called **aidan-jump** and created a directory to store the public key.
 
 ```
-sudo useradd -m -d /home/aidan.jump -s /bin/bash aidan.jump
-sudo mkdir /home/aidan.jump/.ssh
+sudo adduser aidan-jump
+sudo mkdir /home/aidan-jump/.ssh
 ```
 
 After doing so, I copied the public key to a file called **authorized_keys** in the directory I created.
 
-```sudo cp /home/id_rsa.pub /home/aidan.jump/.ssh/authorized_keys```
+```sudo cp /home/id_rsa.pub /home/aidan-jump/.ssh/authorized_keys```
 
 Then I edited the permissions for the directory and file so I could make changes.
 
 ```
-sudo chmod 700 /home/aidan.jump/.ssh
-sudo chmod 600 /home/aidan.jump/.ssh/authorized_keys
+sudo chmod 700 /home/aidan-jump/.ssh
+sudo chmod 600 /home/aidan-jump/.ssh/authorized_keys
 ```
 
 In the **/etc/ssh/sshd_config** file, I uncommented the following line to enable public key authentication.
@@ -98,22 +98,22 @@ Lastly, I restarted the SSH service: ```sudo systemctl restart sshd```
 On FW01, I created a port forward rule for TCP connections on port 22 (SSH) to Jump (Log01).
 
 ```
-set firewall name WAN-to-DMZ rule 22 action accept
-set firewall name WAN-to-DMZ rule 22 description "Port Forward Rule for TCP/22 to Jump"
-set firewall name WAN-to-DMZ rule 22 protocol tcp
-set firewall name WAN-to-DMZ rule 22 destination port 22
-set firewall name WAN-to-DMZ rule 22 destination address 172.16.50.4
+set firewall name WAN-to-DMZ rule 20 action accept
+set firewall name WAN-to-DMZ rule 20 description "Port Forward Rule for TCP/22 to Jump"
+set firewall name WAN-to-DMZ rule 20 protocol tcp
+set firewall name WAN-to-DMZ rule 20 destination port 22
+set firewall name WAN-to-DMZ rule 20 destination address 172.16.50.4
 ```
 
 ## SSH to Jump Rule
 Then I created a rule that would allow SSH connections to Jump.
 
 ```
-set nat destination rule 22 description "SSH from WAN to Jump"
-set nat destination rule 22 inbound-interface eth0
-set nat destination rule 22 protocol tcp
-set nat destination rule 22 destination port 22
-set nat destination rule 22 translation address 172.16.50.4
+set nat destination rule 20 description "SSH from WAN to Jump"
+set nat destination rule 20 inbound-interface eth0
+set nat destination rule 20 protocol tcp
+set nat destination rule 20 destination port 22
+set nat destination rule 20 translation address 172.16.50.4
 commit
 save
 ```
@@ -124,3 +124,4 @@ save
 # Troubleshooting
 
 ```set nat destination rule 22 translation port '22'```
+```sudo yum remove rsyslog -y```
