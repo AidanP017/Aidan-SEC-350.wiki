@@ -192,4 +192,5 @@ One issue that I encountered was that I could not properly modify Log01 to be my
 ## Firewall Confusion
 Another issue I encountered had to do with my firewall rules. Despite having the necessary firewall rules in place, I attempted to configure other unnecessary firewall rules when I was having issues capturing a successful screenshot for the 4th deliverable. I decided to fix this issue by reverting FW01 to the state prior to starting the lab and reconfiguring the rules that I recorded here. This process fixed the issue and allowed me to capture a successful screenshot for the 4th deliverable.
 
-## 
+## Log01 Connectivity Issues
+The last issue that I encountered was with Log01 (Jump) and being able to **curl** the Wazuh agent installation package from outside the network. To work around this issue, I used the ```wget``` command in a modified way to download the package to MGMT01, copied it over to Log01 using the ```scp``` command, and installed the package locally using the ```yum``` command. This process allowed me to complete the installation and successfully configure the Wazuh agent on the VM.
