@@ -126,6 +126,59 @@ After adding these rules, I navigated to the **/home/aidan/.ssh** directory on R
 By this point, I had a remote unprivileged passwordless user called **aidan-jump** and a privileged (sudo) user called **aidan**. I verified my work using the below commands. The asterisk in the output of the third command should indicate that no password entry exists in **/etc/shadow** for **aidan-jump**.
 
 ![image](https://github.com/user-attachments/assets/300a145f-2014-4821-9c74-23e02a9331da)
+# Wazuh Agent Installation on Jump
+Lastly, I installed the Wazuh agent on Jump. In order to do so, I used MGMT01 as root to obtain the Wazuh agent installation package for a Linux RPM amd64 system using the ```wget``` command.
+
+```wget https://packages.wazuh.com/4.x/yum/wazuh-agent-4.7.5-1.x86_64.rpm```
+
+Then I copied the package to Jump and placed it in the **~** directory.
+
+```scp 'wazuh-agent-4.7.5-1.x86_64.rpm' aidan@172.16.50.4:~```
+
+On Jump, I verified that the package was successfully copied over.
+
+![image](https://github.com/user-attachments/assets/019e60d5-52e4-4e08-905a-7277b83a40f5)
+
+Then I installed the package locally using the ```yum``` command. When running this command, Centos 7 will try several mirrors to install the package. Keep pressing **ctrl + C** to skip through the mirrors until the installation prompt is given.
+
+```sudo yum localinstall wazuh-agent-4.7.5-1.x86_64.rpm```
+
+Once the installation completes, edit the **/var/ossec/etc/ossec.conf** file to point to the Wazuh manager.
+
+![image](https://github.com/user-attachments/assets/815d2360-4410-4de6-b68f-51ad44ed5b8c)
+
+Then start the agent and verify its status.
+
+```
+sudo systemctl enable wazuh-agent
+sudo systemctl start wazuh-agent
+sudo systemctl status wazuh-agent
+```
+
+![image](https://github.com/user-attachments/assets/7b7e93cf-10c0-4f8a-a73d-eb5f59d20810)
+
+From there, you should now be able to see Jump in the **Agents** tab on the Wazuh dashboard.
+***
+# Changing the Group Associated With a Wazuh Agent
+When the Wazuh agent is installed using the above method, the agent will be associated with the **default** group.
+
+To associate the agent with the **linux** group to meet the lab's requirements, I went to my Wazuh VM and first ran the command ```sudo var/ossec/bin/agent_control -ls``` to identify the IDs for my Wazuh manager and agents.
+
+![image](https://github.com/user-attachments/assets/1d1bffec-93bf-400f-be15-93b99ddc67d7)
+
+Out of the list, **002** corresponds to Jump so this would be the agent to modify.
+
+I removed the Jump agent from the **default** group.
+
+```sudo /var/ossec/bin/agent_groups -r -i 002 -g default```
+
+Then I added the Jump agent to the **linux** group.
+
+```sudo /var/ossec/bin/agent_groups -a -i 002 -g linux```
+
+Once done, I refreshed my Wazuh dashboard and was able to verify that Jump was not part of the **linux** group as desired.
+
+![image](https://github.com/user-attachments/assets/fcde87c5-d1dd-47ab-81fe-7d2d3b396def)
 # Troubleshooting
 
 ```sudo yum remove rsyslog -y```
