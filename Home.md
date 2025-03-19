@@ -48,3 +48,8 @@ Weeks 5 and 6 covered material about configuring zone-based network firewalls to
 Week 7 covered material about configuring web application firewalls (WAFs) and integrating them with Wazuh to track and log events. This week's material includes one journal entry.
 
 [Lab 5.1: Wazuh Web Application Firewalls](https://github.com/AidanP017/Aidan-SEC-350/wiki/Lab-5.1:-Wazuh-Web-Application-Firewall)
+
+### Weeks 8 + 9: Port Forwarding and Jump Boxes
+Weeks 8 and 9 covered material about configuring port forwarding for traffic to and from the DMZ network as well as configuring a "Jump box" to allow traffic into the network. The material for these weeks includes one journal entry.
+
+[Lab 6.1: Port Forwarding and Jump Boxes](https://github.com/AidanP017/Aidan-SEC-350/wiki/Lab-6.1:-Port-Forwarding-and-Jump-Boxes)
