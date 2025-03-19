@@ -34,6 +34,10 @@ I changed the network adapter to DMZ before proceeding with the configurations.
 
 Using **nmtui** and the command ```hostnamectl set-hostname [hostname]```, I changed the IP address to 172.16.50.4 and changed the hostname to **jump-aidan**. Remember to deactivate and reactivate the connection to refresh the changes.
 
+If you were using Network Manager and Netplan to change the IP information, you can edit the **/etc/netplan/00-installer-config.yaml** file. There you can change the address to 172.16.50.4/29 and change the nameservers and **via** route to match the DMZ IP of FW01 (172.16.50.2). Then you can run the command ```sudo netplan apply``` to apply the changes.
+
+![image](https://github.com/user-attachments/assets/afcda4bd-3807-41d8-bb61-7890ea6f0a07)
+
 Afterward, I verified my new IP address and attempted to ```curl``` my web server.
 
 ![image](https://github.com/user-attachments/assets/d2854cd3-cefd-416c-97d6-c141bbf665bb)
@@ -179,6 +183,13 @@ Then I added the Jump agent to the **linux** group.
 Once done, I refreshed my Wazuh dashboard and was able to verify that Jump was not part of the **linux** group as desired.
 
 ![image](https://github.com/user-attachments/assets/fcde87c5-d1dd-47ab-81fe-7d2d3b396def)
-# Troubleshooting
+# Issues and Troubleshooting
+## Rsyslog Interference
+One issue that I encountered was that I could not properly modify Log01 to be my Jump box. This affected my ability to capture a successful screenshot for the 4th deliverable. I fixed this issue by removing **rsyslog** from Log01, which still existed on the VM.
 
 ```sudo yum remove rsyslog -y```
+
+## Firewall Confusion
+Another issue I encountered had to do with my firewall rules. Despite having the necessary firewall rules in place, I attempted to configure other unnecessary firewall rules when I was having issues capturing a successful screenshot for the 4th deliverable. I decided to fix this issue by reverting FW01 to the state prior to starting the lab and reconfiguring the rules that I recorded here. This process fixed the issue and allowed me to capture a successful screenshot for the 4th deliverable.
+
+## 
