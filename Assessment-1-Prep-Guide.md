@@ -1,3 +1,16 @@
 # Purpose
 The purposes of this documentation is to provide preparatory procedures for the class assessment in Week 11. The assessment will act as a progress bar for learning so far in the course and will evaluate student understanding of the material.
 ***
+# FW01 Configuration Backup
+Three virtual machines will be nuked prior to the assessment: RW01, Web01, and FW01. FW01 will require a lot of configurations, so it is vital to back up the previous configurations to GitHub.
+
+Opening an SSH session for FW01 on MGMT01, enter the following command to obtain your current firewall configurations.
+
+```show configuration commands | grep -v "syslog global\|ntp\|login\|console\|config\|hw-id\|loopback\|conntrack"```
+
+![image](https://github.com/user-attachments/assets/750b2edd-a53e-4953-af37-ef64986f9a4a)
+
+From there, you can copy the contents to your GitHub code from MGMT01, which has network connectivity.
+
+![image](https://github.com/user-attachments/assets/0a8c8038-fcf7-4573-a586-b539bee3c103)
+***
