@@ -58,3 +58,24 @@ set nat source rule 30 source address '172.16.200.0/28'
 set nat source rule 30 translation address 'masquerade'
 ```
 ***
+# Step 5: RIP Configuration
+Configure RIP routing for the LAN interface.
+
+```
+set protocols rip interface eth2
+set protocols rip network '172.16.50.0/29'
+```
+***
+# Step 6: DNS Forwarding Configuration
+Configure DNS forwarding.
+
+```
+set service dns forwarding allow-from '172.16.50.0/29'
+set service dns forwarding allow-from '172.16.150.0/24'
+set service dns forwarding allow-from '172.16.200.0/28'
+set service dns forwarding listen-address '172.16.50.2'
+set service dns forwarding listen-address '172.16.150.2'
+set service dns forwarding listen-address '172.16.150.3'
+set service dns forwarding system
+```
+***
