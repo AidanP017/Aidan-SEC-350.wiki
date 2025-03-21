@@ -24,4 +24,37 @@ Configure the nameserver information.
 
 > Note: Do not use this default gateway address (10.0.17.2) for the assessment!
 ***
-# 
+# Step 4: NAT Rules Configuration
+Configure the necessary NAT destination rules.
+
+```
+set nat destination rule 10 description 'HTTP --> Web01'
+set nat destination rule 10 destination port '80'
+set nat destination rule 10 inbound-interface 'eth0'
+set nat destination rule 10 protocol 'tcp'
+set nat destination rule 10 translation address '172.16.50.3'
+set nat destination rule 10 translation port '80'
+set nat destination rule 20 description 'SSH from WAN to Jump'
+set nat destination rule 20 destination port '22'
+set nat destination rule 20 inbound-interface 'eth0'
+set nat destination rule 20 protocol 'tcp'
+set nat destination rule 20 translation address '172.16.50.4'
+```
+
+Configure the necessary NAT source rules.
+
+```
+set nat source rule 10 description 'NAT from DMZ to WAN'
+set nat source rule 10 outbound-interface 'eth0'
+set nat source rule 10 source address '172.16.50.0/29'
+set nat source rule 10 translation address 'masquerade'
+set nat source rule 15 description 'NAT FROM LAN to WAN'
+set nat source rule 15 outbound-interface 'eth0'
+set nat source rule 15 source address '172.16.150.0/24'
+set nat source rule 15 translation address 'masquerade'
+set nat source rule 30 description 'NAT FROM MGMT to WAN'
+set nat source rule 30 outbound-interface 'eth0'
+set nat source rule 30 source address '172.16.200.0/28'
+set nat source rule 30 translation address 'masquerade'
+```
+***
