@@ -19,11 +19,4 @@ For the assessment, Edge01 will take the place of FW01. For the purposes of prac
 
 To reference the appropriate steps to configuring the firewall for the assessment, I created the following entries:
 
-* [[VYOS Configuration Part 1: Hostname, Interfaces, and Network Information]] (Lab 1.1.1)
-* [[VYOS Configuration Part 2: NAT Rules]] (Lab 1.1.1, 2.2, 3.1, 4.1, 5.1, and 6.1)
-* [[VYOS Configuration Part 3: DNS Forwarding]] (Lab 1.1.1 and 2.2)
-* [[VYOS Configuration Part 4: Logging]] (Lab 2.2 and 3.1)
-* [[VYOS Configuration Part 5: Password Changes]] (Lab 2.2)
-* [[VYOS Configuration Part 6: RIP]] (Lab 3.1)
-* [[VYOS Configuration Part 7: Firewall Zones]] (Lab 4.1)
-* [[VYOS Configuration Part 8: SSH]] (Lab 6.1)
+* [[VYOS Manual and Automated Configuration]]
