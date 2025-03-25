@@ -79,6 +79,27 @@ set service dns forwarding listen-address '172.16.150.2'
 set service dns forwarding listen-address '172.16.150.3'
 set service dns forwarding system
 ```
+
+## Step 7: Zone Policy Configuration
+Configure the zone policies.
+
+```
+set zone-policy zone DMZ from LAN firewall name 'LAN-to-DMZ'
+set zone-policy zone DMZ from WAN firewall name 'WAN-to-DMZ'
+set zone-policy zone DMZ interface 'eth1'
+set zone-policy zone LAN from DMZ firewall name 'DMZ-to-LAN'
+set zone-policy zone LAN from WAN firewall name 'WAN-to-LAN'
+set zone-policy zone LAN interface 'eth2'
+set zone-policy zone WAN from DMZ firewall name 'DMZ-to-WAN'
+set zone-policy zone WAN from LAN firewall name 'LAN-to-WAN'
+set zone-policy zone WAN interface 'eth0'
+```
+
+## Step 8: Firewall Zone Configuration
+Create and configure the firewall zones.
+
+```
+
 ***
 # Automated Configuration
 ## Step 1: Interface Configuration
