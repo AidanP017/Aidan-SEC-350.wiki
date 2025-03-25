@@ -81,3 +81,35 @@ set service dns forwarding system
 ```
 ***
 # Automated Configuration
+## Step 1: Interface Configuration
+Configure just the WAN and LAN interfaces.
+
+```
+set interfaces ethernet eth0 address '10.0.17.162/24'
+set interfaces ethernet eth0 description 'AIDAN-WAN'
+set interfaces ethernet eth2 address '172.16.150.2/24'
+set interfaces ethernet eth2 description 'AIDAN-LAN'
+commit
+save
+```
+
+## Step 2: SSH Session
+Open an SSH session on Edge02 from MGMT01.
+
+```ssh vyos@10.0.17.162```
+
+## Step 3: Obtain the **/config/config.boot** File
+Obtain the **/config/config.boot** file that contains the rest of the configurations.
+
+```
+wget -O /config/config.boot "https://raw.githubusercontent.com/AidanP017/Aidan-SEC-350/refs/heads/main/SEC-350/edge02/config.boot"
+```
+
+## Step 4: Apply the configuration
+Apply the configurations.
+
+```
+configure
+load
+commit
+```
