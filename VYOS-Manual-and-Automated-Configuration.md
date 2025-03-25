@@ -80,7 +80,65 @@ set service dns forwarding listen-address '172.16.150.3'
 set service dns forwarding system
 ```
 
-## Step 7: Zone Policy Configuration
+## Step 7: Firewall Zone Configuration
+Create and configure the firewall zones.
+
+```
+set firewall name DMZ-to-LAN default-action 'drop'
+set firewall name DMZ-to-LAN enable-default-log
+set firewall name DMZ-to-LAN rule 1 action 'accept'
+set firewall name DMZ-to-LAN rule 1 state established 'enable'
+set firewall name DMZ-to-LAN rule 1 state related 'enable'
+set firewall name DMZ-to-LAN rule 25 action 'accept'
+set firewall name DMZ-to-LAN rule 25 description 'Wazuh agent communications with Wazuh server'
+set firewall name DMZ-to-LAN rule 25 destination address '172.16.200.10'
+set firewall name DMZ-to-LAN rule 25 destination port '1514,1515'
+set firewall name DMZ-to-LAN rule 25 protocol 'tcp'
+set firewall name DMZ-to-WAN default-action 'drop'
+set firewall name DMZ-to-WAN enable-default-log
+set firewall name DMZ-to-WAN rule 1 action 'accept'
+set firewall name DMZ-to-WAN rule 1 state established 'enable'
+set firewall name DMZ-to-WAN rule 999 action 'accept'
+set firewall name DMZ-to-WAN rule 999 source address '172.16.50.3'
+set firewall name LAN-to-DMZ default-action 'drop'
+set firewall name LAN-to-DMZ enable-default-log
+set firewall name LAN-to-DMZ rule 1 action 'accept'
+set firewall name LAN-to-DMZ rule 1 state established 'enable'
+set firewall name LAN-to-DMZ rule 10 action 'accept'
+set firewall name LAN-to-DMZ rule 10 destination address '172.16.50.3'
+set firewall name LAN-to-DMZ rule 10 destination port '80'
+set firewall name LAN-to-DMZ rule 10 protocol 'tcp'
+set firewall name LAN-to-DMZ rule 10 source address '172.16.150.0/24'
+set firewall name LAN-to-DMZ rule 20 action 'accept'
+set firewall name LAN-to-DMZ rule 20 destination address '172.16.50.0/29'
+set firewall name LAN-to-DMZ rule 20 destination port '22'
+set firewall name LAN-to-DMZ rule 20 protocol 'tcp'
+set firewall name LAN-to-DMZ rule 20 source address '172.16.150.10'
+set firewall name LAN-to-WAN default-action 'drop'
+set firewall name LAN-to-WAN enable-default-log
+set firewall name LAN-to-WAN rule 1 action 'accept'
+set firewall name WAN-to-DMZ default-action 'drop'
+set firewall name WAN-to-DMZ enable-default-log
+set firewall name WAN-to-DMZ rule 1 action 'accept'
+set firewall name WAN-to-DMZ rule 1 state established 'enable'
+set firewall name WAN-to-DMZ rule 10 action 'accept'
+set firewall name WAN-to-DMZ rule 10 description 'Allow HTTP from WAN to DMZ'
+set firewall name WAN-to-DMZ rule 10 destination address '172.16.50.3'
+set firewall name WAN-to-DMZ rule 10 destination port '80'
+set firewall name WAN-to-DMZ rule 10 protocol 'tcp'
+set firewall name WAN-to-DMZ rule 20 action 'accept'
+set firewall name WAN-to-DMZ rule 20 description 'Port Forward Rule for TCP/22 to Jump'
+set firewall name WAN-to-DMZ rule 20 destination address '172.16.50.4'
+set firewall name WAN-to-DMZ rule 20 destination port '22'
+set firewall name WAN-to-DMZ rule 20 protocol 'tcp'
+set firewall name WAN-to-LAN default-action 'drop'
+set firewall name WAN-to-LAN enable-default-log
+set firewall name WAN-to-LAN rule 10 action 'accept'
+set firewall name WAN-to-LAN rule 10 state established 'enable'
+set firewall name WAN-to-LAN rule 10 state related 'enable'
+```
+
+## Step 8: Zone Policy Configuration
 Configure the zone policies.
 
 ```
@@ -94,12 +152,6 @@ set zone-policy zone WAN from DMZ firewall name 'DMZ-to-WAN'
 set zone-policy zone WAN from LAN firewall name 'LAN-to-WAN'
 set zone-policy zone WAN interface 'eth0'
 ```
-
-## Step 8: Firewall Zone Configuration
-Create and configure the firewall zones.
-
-```
-
 ***
 # Automated Configuration
 ## Step 1: Interface Configuration
