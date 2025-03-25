@@ -185,4 +185,5 @@ Apply the configurations.
 configure
 load
 commit
+save
 ```
