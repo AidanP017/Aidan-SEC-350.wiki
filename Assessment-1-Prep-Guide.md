@@ -17,6 +17,24 @@ From there, you can copy the contents to your GitHub code from MGMT01, which has
 # Edge02 Practice Configuration
 For the assessment, Edge01 will take the place of FW01. For the purposes of practice, an Edge02 VM was provided.
 
-To reference the appropriate steps to configuring the firewall for the assessment, I created the following entries:
+To reference the appropriate steps to configuring the firewall for the assessment, I created the following entry:
 
 * [[VYOS Manual and Automated Configuration]]
+
+Continue to the next process after configuring the firewall (Edge02).
+***
+# Hostname Configurations
+Edge02 should already have a configured hostname. Now configure the hostnames for Dhcp, Nginx, and Traveler.
+
+## Dhcp and Nginx
+For the Dhcp and Nginx VMs, use the following command.
+
+Dhcp: ```hostnamectl set-hostname dhcp02-aidan```
+
+Nginx: ```hostnamectl set-hostname nginx02-aidan```
+
+## Traveler
+For the Traveler VM, use the following command in PowerShell as an administrator.
+
+```Rename-Computer -NewName "traveler2-aidan```
+***
