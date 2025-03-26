@@ -49,7 +49,7 @@ sudo adduser aidan sudo
 # Installing Nginx
 The Nginx web application should be installed on Nginx.
 
-First, configure the network information for the VM via Netplan.
+First, configure the network information for the VM via Netplan. Make sure the VM is also on the DMZ network.
 
 ```sudo vi /etc/netplan/00-installer-config.yaml```
 
