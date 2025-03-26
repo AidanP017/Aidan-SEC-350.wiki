@@ -157,7 +157,17 @@ save
 ```
 ***
 # Automated Configuration
-## Step 1: Interface Configuration
+## Step 1: Set the adapters
+Set the adapters in the VM settings accordingly.
+
+![image](https://github.com/user-attachments/assets/48bf3e62-6356-4797-89df-368c7e2cd74e)
+
+## Step 2: Note MAC Addresses
+Note the MAC addresses of Edge02 for each adapter (WAN, DMZ, LAN). You may need to change these in the **config.boot** file before pulling it to the VM and automating the configurations.
+
+![image](https://github.com/user-attachments/assets/49931e94-56cb-4044-b9ef-db9857e9064e)
+
+## Step 3: Interface Configuration
 Configure just the WAN and LAN interfaces.
 
 ```
@@ -168,14 +178,14 @@ set interfaces ethernet eth2 address '172.16.150.2/24'
 set interfaces ethernet eth2 description 'AIDAN-LAN'
 ```
 
-## Step 2: Static Route Configuration
+## Step 4: Static Route Configuration
 Configure the static route for network connectivity.
 
 ```set protocols static route 0.0.0.0/0 next-hop 10.0.17.2```
 
 > Note: Do not use this default gateway address (10.0.17.2) for the assessment!
 
-## Step 3: Nameserver Configuration
+## Step 5: Nameserver Configuration
 Configure the nameserver information.
 
 ```
@@ -186,19 +196,19 @@ save
 
 > Note: Do not use this default gateway address (10.0.17.2) for the assessment!
 
-## Step 4 (optional): SSH Session
+## Step 6 (optional): SSH Session
 Open an SSH session on Edge02 from MGMT01.
 
 ```ssh vyos@10.0.17.162```
 
-## Step 5: Obtain the **/config/config.boot** File
+## Step 7: Obtain the **/config/config.boot** File
 Obtain the **/config/config.boot** file that contains the rest of the configurations.
 
 ```
 wget -O /config/config.boot "https://raw.githubusercontent.com/AidanP017/Aidan-SEC-350/refs/heads/main/SEC-350/edge02/config.boot"
 ```
 
-## Step 6: Apply the configuration
+## Step 8: Apply the configuration
 Apply the configurations.
 
 ```
