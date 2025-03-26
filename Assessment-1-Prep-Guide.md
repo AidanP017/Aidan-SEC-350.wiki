@@ -38,3 +38,11 @@ For the Traveler VM, use the following command in PowerShell as an administrator
 
 ```Rename-Computer -NewName "traveler2-aidan"```
 ***
+# Sudo Users
+Dhcp and Nginx should have named administrative users configured.
+
+```
+sudo adduser aidan
+sudo adduser aidan sudo
+```
+***
