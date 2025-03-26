@@ -75,3 +75,14 @@ Renavigate to your Nginx web page. It should now be updated with the custom page
 
 ![image](https://github.com/user-attachments/assets/b2b0f117-fcb8-4653-85df-2ebe6576668c)
 ***
+# Configuring Traveler
+To configure the Traveler VM, reference the [WKS01 configuration](https://github.com/AidanP017/Aidan-SEC-350/wiki/Lab-3.1:-Segmentation#wks01-configuration) from Lab 3.1.
+
+After doing so, Traveler should be able to browse to the Nginx web server at 172.16.50.3.
+
+![image](https://github.com/user-attachments/assets/5635b373-4ac6-4f55-9832-61260fd42afe)
+
+It should also be able to access the Nginx web server by browsing to Edge01's WAN interface (10.0.17.162).
+
+![image](https://github.com/user-attachments/assets/5c656b13-ffae-4ee3-8f21-53cd057824c1)
+***
