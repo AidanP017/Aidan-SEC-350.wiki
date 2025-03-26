@@ -1,5 +1,10 @@
 # Manual Configurations
-## Step 1: Interface Configuration
+## Step 1: Set the Adapters
+Set the adapters in the VM settings accordingly.
+
+![image](https://github.com/user-attachments/assets/48bf3e62-6356-4797-89df-368c7e2cd74e)
+
+## Step 2: Interface Configuration
 Configure the WAN, DMZ, and LAN interfaces.
 
 ```
@@ -12,21 +17,21 @@ set interfaces ethernet eth2 address '172.16.150.2/24'
 set interfaces ethernet eth2 description 'AIDAN-LAN'
 ```
 
-## Step 2: Static Route Configuration
+## Step 3: Static Route Configuration
 Configure the static route for network connectivity.
 
 ```set protocols static route 0.0.0.0/0 next-hop 10.0.17.2```
 
 > Note: Do not use this default gateway address (10.0.17.2) as the WAN interface for the assessment!
 
-## Step 3: Nameserver Configuration
+## Step 4: Nameserver Configuration
 Configure the nameserver information.
 
 ```set system name-server '10.0.17.2'```
 
 > Note: Do not use this default gateway address (10.0.17.2) as the WAN interface for the assessment!
 
-## Step 4: NAT Rules Configuration
+## Step 5: NAT Rules Configuration
 Configure the necessary NAT destination rules.
 
 ```
@@ -60,7 +65,7 @@ set nat source rule 30 source address '172.16.200.0/28'
 set nat source rule 30 translation address 'masquerade'
 ```
 
-## Step 5: RIP Configuration
+## Step 6: RIP Configuration
 Configure RIP routing for the LAN interface.
 
 ```
@@ -68,7 +73,7 @@ set protocols rip interface eth2
 set protocols rip network '172.16.50.0/29'
 ```
 
-## Step 6: DNS Forwarding Configuration
+## Step 7: DNS Forwarding Configuration
 Configure DNS forwarding.
 
 ```
@@ -81,7 +86,7 @@ set service dns forwarding listen-address '172.16.150.3'
 set service dns forwarding system
 ```
 
-## Step 7: Firewall Zone Configuration
+## Step 8: Firewall Zone Configuration
 Create and configure the firewall zones.
 
 ```
@@ -139,7 +144,7 @@ set firewall name WAN-to-LAN rule 10 state established 'enable'
 set firewall name WAN-to-LAN rule 10 state related 'enable'
 ```
 
-## Step 8: Zone Policy Configuration
+## Step 9: Zone Policy Configuration
 Configure the zone policies.
 
 ```
