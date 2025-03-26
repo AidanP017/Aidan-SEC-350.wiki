@@ -138,3 +138,23 @@ Both agents should now be visible from the Wazuh dashboard.
 
 ![image](https://github.com/user-attachments/assets/208fd95d-985d-44cd-bca5-1fe8c5fff980)
 ***
+# Removing a Wazuh Agent
+In the event that you run into configuration issues and need to completely remove the Wazuh agent from an Ubuntu system, use these commands.
+
+```
+sudo systemctl stop wazuh-agent
+sudo dpkg --purge wazuh-agent
+sudo rm -rf /var/ossec
+sudo rm -f /etc/systemd/system/wazuh-agent.service
+sudo systemctl disable wazuh-agent
+sudo systemctl mask wazuh-agent
+sudo rm -f /etc/systemd/system/wazuh-agent.service
+sudo rm -f /lib/systemd/system/wazuh-agent.service
+sudo systemctl daemon-reload
+sudo dpkg --purge wazuh-agent
+sudo apt autoremove --purge wazuh-agent
+sudo find / -name "*wazuh*" (remove using rm command whatever shows up here)
+systemctl list-unit-files | grep wazuh
+dpkg -l | grep wazuh
+```
+***
