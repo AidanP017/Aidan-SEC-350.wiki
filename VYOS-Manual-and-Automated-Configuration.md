@@ -180,7 +180,7 @@ Configure the nameserver information.
 
 > Note: Do not use this default gateway address (10.0.17.2) for the assessment!
 
-## Step 4: SSH Session
+## Step 4 (optional): SSH Session
 Open an SSH session on Edge02 from MGMT01.
 
 ```ssh vyos@10.0.17.162```
