@@ -157,7 +157,7 @@ save
 ```
 ***
 # Automated Configuration
-## Step 1: Set the adapters
+## Step 1: Set the Adapters
 Set the adapters in the VM settings accordingly.
 
 ![image](https://github.com/user-attachments/assets/48bf3e62-6356-4797-89df-368c7e2cd74e)
