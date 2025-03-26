@@ -166,19 +166,33 @@ commit
 save
 ```
 
-## Step 2: SSH Session
+## Step 2: Static Route Configuration
+Configure the static route for network connectivity.
+
+```set protocols static route 0.0.0.0/0 next-hop 10.0.17.2```
+
+> Note: Do not use this default gateway address (10.0.17.2) for the assessment!
+
+## Step 3: Nameserver Configuration
+Configure the nameserver information.
+
+```set system name-server '10.0.17.2'```
+
+> Note: Do not use this default gateway address (10.0.17.2) for the assessment!
+
+## Step 4: SSH Session
 Open an SSH session on Edge02 from MGMT01.
 
 ```ssh vyos@10.0.17.162```
 
-## Step 3: Obtain the **/config/config.boot** File
+## Step 5: Obtain the **/config/config.boot** File
 Obtain the **/config/config.boot** file that contains the rest of the configurations.
 
 ```
 wget -O /config/config.boot "https://raw.githubusercontent.com/AidanP017/Aidan-SEC-350/refs/heads/main/SEC-350/edge02/config.boot"
 ```
 
-## Step 4: Apply the configuration
+## Step 6: Apply the configuration
 Apply the configurations.
 
 ```
