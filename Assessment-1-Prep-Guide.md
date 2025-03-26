@@ -173,3 +173,16 @@ systemctl list-unit-files | grep wazuh
 dpkg -l | grep wazuh
 ```
 ***
+# MGMT01 --> SSH --> NGINX02
+To ensure that I could open an SSH session to NGINX02 from MGMT01, I had to remove the old key attached to the IP of 172.16.50.3, which used to be Web01 but no longer exists and now applies to NGINX02. Attempting to open an SSH session otherwise outputs the following message:
+
+![image](https://github.com/user-attachments/assets/45e97fc3-8e2e-49de-89e5-bd086720bdbb)
+
+To remove the old key for 172.16.50.3, I ran the following command:
+
+```ssh-keygen -f "/home/aidan/.ssh/known_hosts" -R "172.16.50.3"```
+
+After doing so, I was able to open an SSH session to NGINX02 and verify connectivity.
+
+![image](https://github.com/user-attachments/assets/0f71b460-13be-4cb3-9968-eba5a24bc1a0)
+***
