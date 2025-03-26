@@ -60,3 +60,7 @@ sudo apt update
 sudo apt install nginx
 ```
 
+Browser navigation to your Nginx web server via MGMT01 and WKS01 should now be possible.
+
+![image](https://github.com/user-attachments/assets/67c18bae-f42a-425c-819e-3ffcdd4af8e7)
+
