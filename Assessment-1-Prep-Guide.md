@@ -186,3 +186,35 @@ After doing so, I was able to open an SSH session to NGINX02 and verify connecti
 
 ![image](https://github.com/user-attachments/assets/0f71b460-13be-4cb3-9968-eba5a24bc1a0)
 ***
+# SSH Key-Based Authentication Between Traveler and Jump
+Traveler should be able to perform SSH key-based authentication with Jump (Log01).
+
+To set this up, generate the key pair in PowerShell on Traveler and give it a passphrase.
+
+```ssh-keygen -t rsa -b 2048```
+
+Then copy the contents of the public key.
+
+```cat ~/.ssh/id_rsa.pub```
+
+SSH into Jump (172.16.50.4) and paste the public key contents into the **authorized_keys** file.
+
+```echo "your-public-key-content" >> ~/.ssh/authorized_keys```
+
+Verify that the content has been pasted.
+
+```cat ~/.ssh/authorized_keys```
+
+Lastly, update the permissions for the directory and file.
+
+```
+chmod 700 ~/.ssh
+chmod 600 ~/.ssh/authorized_keys
+```
+
+Now, reconnect to Jump from MGMT01 using the private key. It should succeed.
+
+```ssh -i ~/.ssh/id_rsa aidan@172.16.50.4```
+
+![image](https://github.com/user-attachments/assets/6b2daecd-948d-4df4-ac1c-2fdce9082f5a)
+***
