@@ -49,11 +49,26 @@ sudo adduser aidan sudo
 # Installing Nginx
 The Nginx web application should be installed on Nginx.
 
-First, configure the network information for the VM via Netplan. Make sure the VM is also on the DMZ network.
+First, configure the network information for the VM via Netplan. Make sure the VM is also on the DMZ network using Web01's IP address (172.16.50.3).
+
+```sudo vi /etc/netplan/00-installer-config.yaml```
+
+Change these configurations.
+
+* dhcp4: false
+* addresses: 172.16.50.3/29
+* nameservers: 172.16.50.2
+* routes via: 172.16.50.2
+
+![image](https://github.com/user-attachments/assets/9b818720-52ed-45ac-b6b5-09cf1cb9b8cd)
+
+Then apply the changes: ```sudo netplan apply```
+
+Test connectivity.
 
 ```
-sudo vi /etc/netplan/00-installer-config.yaml
-sudo netplan apply
+ping 8.8.8.8 (should work)
+curl http://172.16.50.3 (should work)
 ```
 
 Then update the packages and install Nginx.
