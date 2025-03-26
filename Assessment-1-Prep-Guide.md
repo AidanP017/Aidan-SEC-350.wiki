@@ -51,7 +51,10 @@ The Nginx web application should be installed on Nginx.
 
 First, configure the network information for the VM via Netplan. Make sure the VM is also on the DMZ network.
 
-```sudo vi /etc/netplan/00-installer-config.yaml```
+```
+sudo vi /etc/netplan/00-installer-config.yaml
+sudo netplan apply
+```
 
 Then update the packages and install Nginx.
 
@@ -85,4 +88,25 @@ After doing so, Traveler should be able to browse to the Nginx web server at 172
 It should also be able to access the Nginx web server by browsing to Edge01's WAN interface (10.0.17.162).
 
 ![image](https://github.com/user-attachments/assets/5c656b13-ffae-4ee3-8f21-53cd057824c1)
+***
+# Configuring DHCP02
+On DHCP02, configure the network information for the VM via Netplan. Make sure the VM is also on the LAN network and give it a unique, related IP address (ex: 172.16.150.11/24).
+
+```sudo vi /etc/netplan/00-installer-config.yaml```
+
+Change these configurations.
+
+* dhcp4: false
+* addresses: 172.16.150.11/24
+* nameservers: 172.16.150.2
+* routes via: 172.16.150.2
+
+Then apply the changes: ```sudo netplan apply```
+
+Test connectivity.
+
+```
+ping 8.8.8.8 (should work)
+curl http://172.16.50.3 (should work)
+```
 ***
