@@ -46,3 +46,17 @@ sudo adduser aidan
 sudo adduser aidan sudo
 ```
 ***
+# Installing Nginx
+The Nginx web application should be installed on Nginx.
+
+First, configure the network information for the VM via Netplan.
+
+```sudo vi /etc/netplan/00-installer-config.yaml```
+
+Then update the packages and install Nginx.
+
+```
+sudo apt update
+sudo apt install nginx
+```
+
