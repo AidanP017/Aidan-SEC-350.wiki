@@ -218,4 +218,4 @@ commit
 save
 ```
 
-Browser navigation via MGMT01 should now be possible---as a way to test.
+Browser navigation via MGMT01 and WKS01 should now be possible---as a way to test.
