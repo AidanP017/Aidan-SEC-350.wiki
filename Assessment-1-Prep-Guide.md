@@ -36,5 +36,5 @@ Nginx: ```hostnamectl set-hostname nginx02-aidan```
 ## Traveler
 For the Traveler VM, use the following command in PowerShell as an administrator.
 
-```Rename-Computer -NewName "traveler2-aidan```
+```Rename-Computer -NewName "traveler2-aidan"```
 ***
