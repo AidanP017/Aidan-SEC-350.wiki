@@ -207,3 +207,5 @@ load
 commit
 save
 ```
+
+Browser navigation via MGMT01 should now be possible---as a way to test.
