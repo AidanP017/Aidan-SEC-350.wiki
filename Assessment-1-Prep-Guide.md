@@ -110,3 +110,29 @@ ping 8.8.8.8 (should work)
 curl http://172.16.50.3 (should work)
 ```
 ***
+# Wazuh Agents for DHCP02 and NGINX02
+From MGMT01, deploy a new agent with the following settings.
+
+```
+Package to download: Linux DEB amd64
+Server Address: 172.16.200.10
+Group: linux
+```
+
+Copy the **wget** command to both DHCP02 and NGINX02 to install them as agents.
+
+```wget https://packages.wazuh.com/4.x/apt/pool/main/w/wazuh-agent/wazuh-agent_4.7.5-1_amd64.deb && sudo WAZUH_MANAGER='172.16.200.10' WAZUH_AGENT_GROUP='linux' dpkg -i ./wazuh-agent_4.7.5-1_amd64.deb```
+
+Then reload and start the agents.
+
+```
+sudo systemctl daemon-reload
+sudo systemctl enable wazuh-agent
+sudo systemctl start wazuh-agent
+sudo systemctl status wazuh-agent
+```
+
+Both agents should now be visible from the Wazuh dashboard.
+
+![image](https://github.com/user-attachments/assets/208fd95d-985d-44cd-bca5-1fe8c5fff980)
+***
