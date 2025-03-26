@@ -63,4 +63,15 @@ sudo apt install nginx
 Browser navigation to your Nginx web server via MGMT01 and WKS01 should now be possible.
 
 ![image](https://github.com/user-attachments/assets/67c18bae-f42a-425c-819e-3ffcdd4af8e7)
+***
+# Configuring Nginx
+Create an **index.html** file in the **/var/www/html** directory with the following contents:
 
+![image](https://github.com/user-attachments/assets/eb89c997-97fa-4f92-a9f2-cb27fbb5ed5f)
+
+Then restart Nginx: ```sudo service nginx restart```
+
+Renavigate to your Nginx web page. It should now be updated with the custom page.
+
+![image](https://github.com/user-attachments/assets/b2b0f117-fcb8-4653-85df-2ebe6576668c)
+***
