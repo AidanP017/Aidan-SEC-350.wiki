@@ -17,14 +17,14 @@ Configure the static route for network connectivity.
 
 ```set protocols static route 0.0.0.0/0 next-hop 10.0.17.2```
 
-> Note: Do not use this default gateway address (10.0.17.2) for the assessment!
+> Note: Do not use this default gateway address (10.0.17.2) as the WAN interface for the assessment!
 
 ## Step 3: Nameserver Configuration
 Configure the nameserver information.
 
 ```set system name-server '10.0.17.2'```
 
-> Note: Do not use this default gateway address (10.0.17.2) for the assessment!
+> Note: Do not use this default gateway address (10.0.17.2) as the WAN interface for the assessment!
 
 ## Step 4: NAT Rules Configuration
 Configure the necessary NAT destination rules.
@@ -183,7 +183,7 @@ Configure the static route for network connectivity.
 
 ```set protocols static route 0.0.0.0/0 next-hop 10.0.17.2```
 
-> Note: Do not use this default gateway address (10.0.17.2) for the assessment!
+> Note: Do not use this default gateway address (10.0.17.2) as the WAN interface for the assessment!
 
 ## Step 5: Nameserver Configuration
 Configure the nameserver information.
@@ -194,7 +194,7 @@ commit
 save
 ```
 
-> Note: Do not use this default gateway address (10.0.17.2) for the assessment!
+> Note: Do not use this default gateway address (10.0.17.2) as the WAN interface for the assessment!
 
 ## Step 6 (optional): SSH Session
 Open an SSH session on Edge02 from MGMT01.
