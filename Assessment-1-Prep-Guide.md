@@ -218,3 +218,31 @@ Now, reconnect to Jump from MGMT01 using the private key. It should succeed.
 
 ![image](https://github.com/user-attachments/assets/6b2daecd-948d-4df4-ac1c-2fdce9082f5a)
 ***
+# SSH Key-Based Authentication Between WKS01 and DHCP02
+For the purposes of the deliverable, I performed a similar process between WKS01 and DHCP02.
+
+```
+ssh-keygen -t rsa -b 2048
+cat ~/.ssh/id_rsa.pub
+ssh aidan@172.16.150.11 (DHCP02)
+```
+
+From here, I had to create **/.ssh/authorized_keys** on DHCP02 since this did not exist and change the permissions.
+
+```
+mkdir -p ~/.ssh
+chmod 700 ~/.ssh
+touch ~/.ssh/authorized_keys
+chmod 600 ~/.ssh/authorized_keys
+```
+
+Then I copied the public key contents to the file.
+
+```echo "your-public-key-content" >> ~/.ssh/authorized_keys```
+
+Now, reconnect to DHCP02 from WKS01 using the private key. It should succeed.
+
+```ssh -i ~/.ssh/id_rsa aidan@172.16.150.11```
+
+![image](https://github.com/user-attachments/assets/fc6409b1-66fa-4205-b66e-f376128ed201)
+***
