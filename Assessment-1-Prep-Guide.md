@@ -292,3 +292,7 @@ From there, I changed the network settings on WKS01 to automatically obtain an I
 After doing so, DHCP addressing should work successfully. You should be able to browse the network and verify connectivity using the ```ipconfig /all``` command.
 
 ![image](https://github.com/user-attachments/assets/7572f9c5-9f98-4a27-aea8-5e267cd98e9d)
+
+The same can be done for a Linux VM on the LAN network. In a terminal, open **nmtui** and switch the connection from **Manual** to **Automatic**. Then remove the existing IP information and reactivate the connection. You should now be able to browse the network and verify connectivity using the ```ip a``` command.
+
+![image](https://github.com/user-attachments/assets/1e8765df-1188-430c-986b-6d3f47d2ceee)
