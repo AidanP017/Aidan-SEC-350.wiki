@@ -189,7 +189,7 @@ After doing so, I was able to open an SSH session to NGINX02 and verify connecti
 # SSH Key-Based Authentication Between Traveler and Jump
 Traveler should be able to perform SSH key-based authentication with Jump (Log01).
 
-To set this up, generate the key pair in PowerShell on Traveler and give it a passphrase.
+To set this up, generate the key pair in PowerShell on Traveler and give it a passphrase if desired (screenshots assume a passphrase was set up).
 
 ```ssh-keygen -t rsa -b 2048```
 
