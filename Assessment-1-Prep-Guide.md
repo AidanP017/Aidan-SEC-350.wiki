@@ -246,7 +246,49 @@ Now, reconnect to DHCP02 from WKS01 using the private key. It should succeed.
 
 ![image](https://github.com/user-attachments/assets/fc6409b1-66fa-4205-b66e-f376128ed201)
 ***
-# 
+# Ubuntu DHCP Server
+On DHCP02, I set up a DHCP server that would be used to serve a pool of IP addresses to the LAN network from .100 to .150. I would also verify that WKS01 could use DHCP addressing when configured.
 
+First, I updated the repositories and installed the package.
+
+```
+sudo apt update
+sudo apt install isc-dhcp-server
+```
+
+Next, I configured the server.
+
+```sudo vi /etc/dhcp/dhcpd.conf```
+
+I added the following content to the file.
+
+```
+subnet 172.16.150.0 netmask 255.255.255.0 {
+  range 172.16.150.100 172.16.150.150;
+  option routers 172.16.150.2;
+  option domain-name-servers 172.16.150.2;
+}
+```
+
+Then I specified the network interface for the LAN.
+
+```sudo vi /etc/default/isc-dhcp-server```
+
+```INTERFACESv4="ens160"``` <-- Points to alternate name of LAN interface on Edge02
+
+Lastly, I restarted the server and verified its status.
+
+```
+sudo systemctl restart isc-dhcp-server
+sudo systemctl status isc-dhcp-server
+```
+
+![image](https://github.com/user-attachments/assets/f2ee5dee-9450-46a4-aa05-96fb31192689)
+
+From there, I changed the network settings on WKS01 to automatically obtain an IP address and DNS information.
+
+![image](https://github.com/user-attachments/assets/876b1026-9ba0-4d57-ad2c-d82092372264)
+
+After doing so, DHCP addressing should work successfully. You should be able to browse the network and verify connectivity using the ```ipconfig /all``` command.
 
 ![image](https://github.com/user-attachments/assets/7572f9c5-9f98-4a27-aea8-5e267cd98e9d)
