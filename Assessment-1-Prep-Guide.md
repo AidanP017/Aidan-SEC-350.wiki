@@ -246,3 +246,7 @@ Now, reconnect to DHCP02 from WKS01 using the private key. It should succeed.
 
 ![image](https://github.com/user-attachments/assets/fc6409b1-66fa-4205-b66e-f376128ed201)
 ***
+# 
+
+
+![image](https://github.com/user-attachments/assets/7572f9c5-9f98-4a27-aea8-5e267cd98e9d)
