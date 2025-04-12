@@ -50,4 +50,17 @@ commit
 save
 ```
 ***
-# 
+# RDP Connectivity Testing
+TBA
+***
+# Troubleshooting
+## Adding Port Rules on MGMT02
+On MGMT02, I added port rules for 3389 to ensure that the SSH command used for RDP connectivity testing would access 172.16.200.11:3389.
+
+To do so, I went to the **Advanced Settings** tab for the **Windows Defender Firewall**. There, I added inbound and outbound firewall rules that allowed port 3389.
+
+![image](https://github.com/user-attachments/assets/d0d0f9a5-2ae6-4472-b63c-c67940272d49)
+
+![image](https://github.com/user-attachments/assets/54d9d818-78b0-40f3-acb6-1f7b9f59b87e)
+
+## 
