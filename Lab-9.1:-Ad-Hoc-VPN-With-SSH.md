@@ -12,20 +12,15 @@ In the **System Properties** tab that pops up, choose **Allow remote connections
 ***
 # Additional Edge02 Configurations
 ## DMZ to LAN Firewall and NAT Rules
-On Edge02, create firewall and NAT rules that allows RDP traffic from the DMZ to LAN networks.
+On Edge02, create a firewall rule that allows RDP traffic from the DMZ to LAN networks.
 
 ```
 configure
 set firewall name DMZ-to-LAN rule 10 action 'accept'
 set firewall name DMZ-to-LAN rule 10 description 'RDP connectivity'
-set firewall name DMZ-to-LAN rule 10 destination address '172.16.150.3'
+set firewall name DMZ-to-LAN rule 10 destination address '172.16.200.11'
 set firewall name DMZ-to-LAN rule 10 destination port '3389'
 set firewall name DMZ-to-LAN rule 10 protocol 'tcp'
-set nat destination rule 30 inbound-interface 'eth0'
-set nat destination rule 30 translation address '172.16.150.3'
-set nat destination rule 30 protocol 'tcp'
-set nat destination rule 30 translation port '3389'
-set nat destination rule 30 destination port '3389'
 commit
 save
 ```
@@ -39,7 +34,7 @@ configure
 set firewall name LAN-to-MGMT rule 40 action 'accept'
 set firewall name LAN-to-MGMT rule 40 protocol 'tcp'
 set firewall name LAN-to-MGMT rule 40 destination port '3389'
-set firewall name LAN-to-MGMT rule 40 source address '172.16.150.0/24'
+set firewall name LAN-to-MGMT rule 40 source address '172.16.50.4'
 set firewall name LAN-to-MGMT rule 40 destination address '172.16.200.11'
 set nat destination rule 10 inbound-interface 'eth0'
 set nat destination rule 10 translation address '172.16.200.11'
@@ -51,7 +46,15 @@ save
 ```
 ***
 # RDP Connectivity Testing
-TBA
+On Traveler, open a command prompt or PowerShell prompt and enter the command ```ssh -N -L 3390:172.16.200.11:3389 aidan@10.0.17.162```. This command will invoke an SSH connection from Traveler to Jump that redirects RDP connections to MGMT02.
+
+When prompted, enter the password for your named user on your Jump box (Log01). Then, open a remote desktop connection for **127.0.0.1:3389** by typing in **rdp** in the Windows search bar and selecting **Remote Desktop Connection Desktop App**. Click **Connect** after specifying **127.0.0.1:3389** as the computer.
+
+![image](https://github.com/user-attachments/assets/e7ed0573-bc87-4dd7-9e52-062bddff1812)
+
+If done correctly, the SSH connection from Traveler to Jump should redirect to MGMT02 and open a session.
+
+![image](https://github.com/user-attachments/assets/7b728d1e-7a9e-484c-a20b-15a7a3f72e7c)
 ***
 # Troubleshooting
 ## Adding Port Rules on MGMT02
@@ -62,5 +65,3 @@ To do so, I went to the **Advanced Settings** tab for the **Windows Defender Fir
 ![image](https://github.com/user-attachments/assets/d0d0f9a5-2ae6-4472-b63c-c67940272d49)
 
 ![image](https://github.com/user-attachments/assets/54d9d818-78b0-40f3-acb6-1f7b9f59b87e)
-
-## 
