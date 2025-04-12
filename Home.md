@@ -53,3 +53,10 @@ Week 7 covered material about configuring web application firewalls (WAFs) and i
 Weeks 8 and 9 covered material about configuring port forwarding for traffic to and from the DMZ network as well as configuring a "Jump box" to allow traffic into the network. The material for these weeks includes one journal entry.
 
 [Lab 6.1: Port Forwarding and Jump Boxes](https://github.com/AidanP017/Aidan-SEC-350/wiki/Lab-6.1:-Port-Forwarding-and-Jump-Boxes)
+
+### Week 10: Assessment Prep
+Week 10 covered material for the preparation of a class assessment. Preparation involved backing up our FW01 configuration commands, setting up an Nginx web server, setting up an Nginx DHCP server, and practicing SSH functionality using WKS01. This week's material includes two journal entries.
+
+[Assessment 1 Prep Guide](https://github.com/AidanP017/Aidan-SEC-350/wiki/Assessment-1-Prep-Guide)
+
+[VYOS Manual and Automated Configuration](https://github.com/AidanP017/Aidan-SEC-350/wiki/VYOS-Manual-and-Automated-Configuration)
