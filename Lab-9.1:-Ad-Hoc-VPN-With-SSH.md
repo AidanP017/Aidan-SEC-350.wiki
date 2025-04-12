@@ -10,4 +10,24 @@ In the **System Properties** tab that pops up, choose **Allow remote connections
 
 ![image](https://github.com/user-attachments/assets/e060b950-ba33-4a23-a44e-79ca2117bf62)
 ***
+# Additional Edge02 Configurations
+## DMZ to LAN Firewall and NAT Rules
+On Edge02, create firewall and NAT source rules that allows RDP traffic from the DMZ to LAN networks.
+
+```
+configure
+set firewall name DMZ-to-LAN rule 10 action 'accept'
+set firewall name DMZ-to-LAN rule 10 description 'RDP connectivity'
+set firewall name DMZ-to-LAN rule 10 destination address '172.16.150.3'
+set firewall name DMZ-to-LAN rule 10 destination port '3389'
+set firewall name DMZ-to-LAN rule 10 protocol 'tcp'
+set nat destination rule 30 inbound-interface 'eth0'
+set nat destination rule 30 translation address '172.16.150.3'
+set nat destination rule 30 protocol 'tcp'
+set nat destination rule 30 translation port '3389'
+set nat destination rule 30 destination port '3389'
+commit
+save
+```
+***
 # 
