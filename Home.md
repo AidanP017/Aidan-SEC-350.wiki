@@ -60,3 +60,9 @@ Week 10 covered material for the preparation of a class assessment. Preparation 
 [Assessment 1 Prep Guide](https://github.com/AidanP017/Aidan-SEC-350/wiki/Assessment-1-Prep-Guide)
 
 [VYOS Manual and Automated Configuration](https://github.com/AidanP017/Aidan-SEC-350/wiki/VYOS-Manual-and-Automated-Configuration)
+
+### Week 11: Class Assessment
+Week 11 included the class assessment that acted as a progress bar for our understanding of the course material as well as our assessment prep. No journal entries are included for this week, but other journal entries---especially those in Week 10---were referenced.
+
+### Weeks 12 + 13: Remote Access
+TBA
