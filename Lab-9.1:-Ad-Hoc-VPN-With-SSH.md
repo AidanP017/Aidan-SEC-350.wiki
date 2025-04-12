@@ -12,7 +12,7 @@ In the **System Properties** tab that pops up, choose **Allow remote connections
 ***
 # Additional Edge02 Configurations
 ## DMZ to LAN Firewall and NAT Rules
-On Edge02, create firewall and NAT source rules that allows RDP traffic from the DMZ to LAN networks.
+On Edge02, create firewall and NAT rules that allows RDP traffic from the DMZ to LAN networks.
 
 ```
 configure
@@ -26,6 +26,26 @@ set nat destination rule 30 translation address '172.16.150.3'
 set nat destination rule 30 protocol 'tcp'
 set nat destination rule 30 translation port '3389'
 set nat destination rule 30 destination port '3389'
+commit
+save
+```
+***
+# Additional FW-MGMT Configurations
+## LAN to MGMT Firewall and NAT Rules
+On FW-MGMT, create firewall and NAT rules that allows RDP traffic from the LAN to MGMT networks.
+
+```
+configure
+set firewall name LAN-to-MGMT rule 40 action 'accept'
+set firewall name LAN-to-MGMT rule 40 protocol 'tcp'
+set firewall name LAN-to-MGMT rule 40 destination port '3389'
+set firewall name LAN-to-MGMT rule 40 source address '172.16.150.0/24'
+set firewall name LAN-to-MGMT rule 40 destination address '172.16.200.11'
+set nat destination rule 10 inbound-interface 'eth0'
+set nat destination rule 10 translation address '172.16.200.11'
+set nat destination rule 10 translation port '3389'
+set nat destination rule 10 destination port '3389'
+set nat destination rule 10 protocol 'tcp'
 commit
 save
 ```
