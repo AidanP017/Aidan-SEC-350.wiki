@@ -27,4 +27,15 @@ commit
 save
 ```
 ***
-# 
+# Process 2: Additional Port Configuration
+On Log01, 51820 was added as a port for accessibility on its firewall.
+
+```
+firewall-cmd --add-port=51820/udp --permanent
+firewall-cmd --reload
+```
+
+The command ```firewall-cmd --list-all``` was executed to verify that the port was added.
+
+![image](https://github.com/user-attachments/assets/da7eb029-d394-4ccb-9e68-aa0bc823086f)
+***
