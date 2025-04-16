@@ -68,3 +68,18 @@ Make sure that the IP addresses and terminology (ex: PrivateKey, ListenPort) ins
 
 ![image](https://github.com/user-attachments/assets/375f291a-3067-46c2-8a99-0c67c99b0e4f)
 
+To start Wireguard, run ```sudo wg-quick up wg0``` and verify its status by running ```sudo wg```.
+
+![image](https://github.com/user-attachments/assets/cccbd46e-af23-49d4-a5d3-534d62aea44f)
+
+Whenever it is desired to disable the software, you can run ```sudo wg-quick down wg0```.
+***
+# Process 4: Adding the Client
+On Traveler, navigate to https://www.wireguard.com/install/ and download the Windows installer for Wireguard.
+
+Using an SSH session from Traveler to Jump via port forwarding with Edge02's WAN IP, copy the contents of the **client01.conf** file and paste it in an empty tunnel added on Wireguard on Traveler. Then activate the connection and verify it by running the ping command on Wireguard's IP.
+
+![image](https://github.com/user-attachments/assets/2c713e73-6261-464a-b3ee-713a3e23cfb0)
+***
+# Process 5: Testing the Connection
+TBA
