@@ -48,11 +48,10 @@ The command ```sudo firewall-cmd --list-all``` was executed to verify that the p
 ![image](https://github.com/user-attachments/assets/da7eb029-d394-4ccb-9e68-aa0bc823086f)
 ***
 # Process 3: Wireguard Installation
-With the firewall configurations made, I pulled the following script onto Traveler and copied it over to Log01.
+With the firewall configurations made, I pulled the following script to Log01 by opening an SSH session on Traveler.
 
 ```
 wget https://raw.githubusercontent.com/AidanP017/Aidan-SEC-350/refs/heads/main/SEC-350/log01/wireguard_install.bash
-scp wireguard_install.bash aidan@10.0.17.162:~
 ```
 
 Then I ran the script to install Wireguard, generate the public and private keys, and handle other configurations: ```sudo bash wireguard_install.bash```
