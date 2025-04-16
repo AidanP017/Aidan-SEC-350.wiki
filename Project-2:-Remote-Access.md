@@ -56,6 +56,9 @@ wget https://raw.githubusercontent.com/AidanP017/Aidan-SEC-350/refs/heads/main/S
 
 Then I ran the script to install Wireguard, generate the public and private keys, and handle other configurations: ```sudo bash wireguard_install.bash```
 
+>[!Note]
+To properly load the packages, you may have to run the script twice.
+
 The following directory should now exist.
 
 ![image](https://github.com/user-attachments/assets/0bf98b5e-59e5-4087-832b-9e231ca2134f)
@@ -81,4 +84,14 @@ Using an SSH session from Traveler to Jump via port forwarding with Edge02's WAN
 ![image](https://github.com/user-attachments/assets/2c713e73-6261-464a-b3ee-713a3e23cfb0)
 ***
 # Process 5: Testing the Connection
-TBA
+On Traveler, open a RDP session for the computer **10.10.10.1:3389**. This specifies the Wireguard IP with the RDP port.
+
+![image](https://github.com/user-attachments/assets/2ffd689d-c4b0-46f7-9ad8-1bc69fcc0454)
+
+If everything was performed successfully, it should prompt you to enter your credentials for MGMT02. You can proceed past the certificate warning.
+
+![image](https://github.com/user-attachments/assets/ae0600ae-4d9f-48c2-ad24-2ec81dca72a4)
+
+You should now be able to open up an RDP session involving Traveler --> Log01 --> MGMT02 using Wireguard.
+
+![image](https://github.com/user-attachments/assets/7a3ed3cb-be4f-4d83-92b6-bcfdec1ac85b)
