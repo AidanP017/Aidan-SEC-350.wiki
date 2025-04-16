@@ -65,4 +65,8 @@ Week 10 covered material for the preparation of a class assessment. Preparation 
 Week 11 included the class assessment that acted as a progress bar for our understanding of the course material as well as our assessment prep. No journal entries are included for this week, but other journal entries---especially those in Week 10---were referenced.
 
 ### Weeks 12 + 13: Remote Access
-TBA
+Weeks 12 and 13 covered material about remote access and VPN connections, encompassing lab and project work to accomplish related tasks. The material for these weeks includes two journal entries.
+
+[Lab 9.1: Ad Hoc VPN With SSH](https://github.com/AidanP017/Aidan-SEC-350/wiki/Lab-9.1:-Ad-Hoc-VPN-With-SSH)
+
+[Project 2: Remote Access](https://github.com/AidanP017/Aidan-SEC-350/wiki/Project-2:-Remote-Access)
