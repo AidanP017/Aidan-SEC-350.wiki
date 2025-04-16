@@ -39,12 +39,32 @@ save
 On Log01, 51820 was added as a port for accessibility on its firewall.
 
 ```
-firewall-cmd --add-port=51820/udp --permanent
-firewall-cmd --reload
+sudo firewall-cmd --add-port=51820/udp --permanent
+sudo firewall-cmd --reload
 ```
 
-The command ```firewall-cmd --list-all``` was executed to verify that the port was added.
+The command ```sudo firewall-cmd --list-all``` was executed to verify that the port was added.
 
 ![image](https://github.com/user-attachments/assets/da7eb029-d394-4ccb-9e68-aa0bc823086f)
 ***
-# Process 3: 
+# Process 3: Wireguard Installation
+With the firewall configurations made, I pulled the following script onto Traveler and copied it over to Log01.
+
+```
+wget https://raw.githubusercontent.com/AidanP017/Aidan-SEC-350/refs/heads/main/SEC-350/log01/wireguard_install.bash
+scp wireguard_install.bash aidan@10.0.17.162:~
+```
+
+Then I ran the script to install Wireguard, generate the public and private keys, and handle other configurations: ```sudo bash wireguard_install.bash```
+
+The following directory should now exist.
+
+![image](https://github.com/user-attachments/assets/0bf98b5e-59e5-4087-832b-9e231ca2134f)
+
+The **srvkey-private** and **srvkey-public** files include the generated private and public keys, the **client01** files include client and key information, and the **wg0.conf** includes information about the version of Wireguard installed and its configured connections.
+
+>[!Note]
+Make sure that the IP addresses and terminology (ex: PrivateKey, ListenPort) inside the **wg0.conf** file are correct before starting the Wireguard software.
+
+![image](https://github.com/user-attachments/assets/375f291a-3067-46c2-8a99-0c67c99b0e4f)
+
