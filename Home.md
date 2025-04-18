@@ -70,3 +70,6 @@ Weeks 12 and 13 covered material about remote access and VPN connections, encomp
 [Lab 9.1: Ad Hoc VPN With SSH](https://github.com/AidanP017/Aidan-SEC-350/wiki/Lab-9.1:-Ad-Hoc-VPN-With-SSH)
 
 [Project 2: Remote Access](https://github.com/AidanP017/Aidan-SEC-350/wiki/Project-2:-Remote-Access)
+
+### Week 14: Windows Logging
+TBA
