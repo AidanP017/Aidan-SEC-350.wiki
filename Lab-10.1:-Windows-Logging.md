@@ -10,3 +10,16 @@ On MGMT02, install AD Domain Services on MGMT02. This can be achieved by opening
 
 ![image](https://github.com/user-attachments/assets/6f3e46eb-2fc7-4086-ae53-d01d2ec1818e)
 ***
+# 
+
+Navigate to **Control Panel > System and Security > System**.
+Click **Change Settings**.
+In the System Properties tab, select "Change"
+Enter the domain name.
+Add it. You should get a welcome message.
+
+![image](https://github.com/user-attachments/assets/462d8b0b-2122-4a8a-8d7f-9a9b14c7c3e4)
+
+Restart to apply changes.
+
+![image](https://github.com/user-attachments/assets/351b1793-017a-4a8a-93b0-07d2ee6a642f)
