@@ -10,13 +10,39 @@ On MGMT02, install AD Domain Services on MGMT02. This can be achieved by opening
 
 ![image](https://github.com/user-attachments/assets/6f3e46eb-2fc7-4086-ae53-d01d2ec1818e)
 ***
-# 
+# Creation of AD Zones and Records
+To create forward and reverse lookup zones as well as A and PTR records for hosts, I referenced the following section in [Lab 02 - DNS & ADDS Role](https://github.com/AidanP017/Aidan-SYS-255/wiki/Lab-02-%E2%80%90-DNS-&-ADDS-Role) from my SYS-255 tech journal.
 
-Navigate to **Control Panel > System and Security > System**.
-Click **Change Settings**.
-In the System Properties tab, select "Change"
-Enter the domain name.
-Add it. You should get a welcome message.
+* How to Add a DNS Record in Windows
+***
+# Additional FW-MGMT Configurations
+## LAN-to-MGMT Firewall Rules 50 and 60
+On FW-MGMT, I added rules 50 and 60 to the LAN-to-MGMT firewall to allow AD traffic to MGMT02 and allow the AD dynamic ports to join the domain, respectively.
+
+```
+configure
+set firewall name LAN-to-MGMT rule 50 action 'accept'
+set firewall name LAN-to-MGMT rule 50 description 'AD --> MGMT02'
+set firewall name LAN-to-MGMT rule 50 destination address '172.16.200.11'
+set firewall name LAN-to-MGMT rule 50 destination port '53,88,123,135,137,138,139,389,445,464,636,3268,3269'
+set firewall name LAN-to-MGMT rule 50 source address '172.16.150.0/24'
+set firewall name LAN-to-MGMT rule 50 protocol 'tcp_udp'
+
+set firewall name LAN-to-MGMT rule 60 action 'accept'
+set firewall name LAN-to-MGMT rule 60 description 'AD Dynamic Ports'
+set firewall name LAN-to-MGMT rule 60 destination address '172.16.200.11'
+set firewall name LAN-to-MGMT rule 60 destination port '49152-65535'
+set firewall name LAN-to-MGMT rule 60 source address '172.16.150.0/24'
+set firewall name LAN-to-MGMT rule 60 protocol 'tcp_udp'
+commit
+save
+```
+***
+# Adding WKS01 to the Domain
+To add WKS01 to the domain, I referenced the following section in Lab 02 - DNS & ADDS Role](https://github.com/AidanP017/Aidan-SYS-255/wiki/Lab-02-%E2%80%90-DNS-&-ADDS-Role) from my SYS-255 tech journal.
+
+* How to Add the WKS01 Workstation to a New Domain
+
 
 ![image](https://github.com/user-attachments/assets/462d8b0b-2122-4a8a-8d7f-9a9b14c7c3e4)
 
