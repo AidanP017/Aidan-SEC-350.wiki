@@ -39,7 +39,7 @@ save
 ```
 
 ## MGMT-to-LAN Firewall Rule 30
-I also added rule 30 to the MGMT-to-LAN firewall to allow MGMT02 to obtain web contents.
+I also added rule 30 to the MGMT-to-LAN firewall to allow MGMT02 to obtain web contents. This will be needed for installing the Wazuh agent on MGMT02 later on.
 
 ```
 configure
@@ -74,3 +74,20 @@ To add Wazuh agents to MGMT02 and WKS01, I first created a new group called **wi
 
 ![image](https://github.com/user-attachments/assets/2eeec76d-1a95-4f09-be22-7e8cd9cda00d)
 
+From MGMT01, deploy a new agent with the following settings:
+
+```
+Package to download: Windows MSI 32/64 bits
+Server Address: 172.16.200.10
+Group: windows
+```
+
+As an administrative user on MGMT02 and WKS01, copy the provided command to install the Wazuh agents on these systems.
+
+Then start the service on both VMs: ```NET START WazuhSvc```
+
+The new agents should now be visible from the Wazuh dashboard.
+
+![image](https://github.com/user-attachments/assets/6bfb65a0-981e-43b7-b7d8-1ddebac8524a)
+***
+# 
