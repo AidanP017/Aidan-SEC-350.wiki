@@ -50,4 +50,7 @@ You will most likely need to manually change the DNS server to MGMT02's IP, but 
 Restart WKS01 to apply the changes and verify them.
 
 ![image](https://github.com/user-attachments/assets/c3644c17-4dec-4c78-a82e-7ed3627a793b)
+
+![image](https://github.com/user-attachments/assets/21c46187-800b-45d9-8036-6e24256ec460)
 ***
+# 
