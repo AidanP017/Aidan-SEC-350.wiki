@@ -43,9 +43,11 @@ To add WKS01 to the domain, I referenced the following section in [Lab 02 - DNS 
 
 * How to Add the WKS01 Workstation to a New Domain
 
+You will most likely need to manually change the DNS server to MGMT02's IP, but everything else can remain the same as provided by your DHCP server. If WKS01 is joined successfully, you should get this message.
 
 ![image](https://github.com/user-attachments/assets/462d8b0b-2122-4a8a-8d7f-9a9b14c7c3e4)
 
-Restart to apply changes.
+Restart WKS01 to apply the changes and verify them.
 
 ![image](https://github.com/user-attachments/assets/c3644c17-4dec-4c78-a82e-7ed3627a793b)
+***
