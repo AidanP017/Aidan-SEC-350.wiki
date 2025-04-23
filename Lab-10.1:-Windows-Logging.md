@@ -22,4 +22,4 @@ Add it. You should get a welcome message.
 
 Restart to apply changes.
 
-![image](https://github.com/user-attachments/assets/351b1793-017a-4a8a-93b0-07d2ee6a642f)
+![image](https://github.com/user-attachments/assets/c3644c17-4dec-4c78-a82e-7ed3627a793b)
