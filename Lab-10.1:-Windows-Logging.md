@@ -37,6 +37,20 @@ set firewall name LAN-to-MGMT rule 60 protocol 'tcp_udp'
 commit
 save
 ```
+
+## MGMT-to-LAN Firewall Rule 30
+I also added rule 30 to the MGMT-to-LAN firewall to allow MGMT02 to obtain web contents.
+
+```
+configure
+set firewall name MGMT-to-LAN rule 30 action 'accept'
+set firewall name MGMT-to-LAN rule 30 description 'MGMT02 --> Web'
+set firewall name MGMT-to-LAN rule 30 source address '172.16.200.11'
+set firewall name MGMT-to-LAN rule 30 destination port '80,443'
+set firewall name MGMT-to-LAN rule 30 protocol 'tcp'
+commit
+save
+```
 ***
 # Adding WKS01 to the Domain
 To add WKS01 to the domain, I referenced the following section in [Lab 02 - DNS & ADDS Role](https://github.com/AidanP017/Aidan-SYS-255/wiki/Lab-02-%E2%80%90-DNS-&-ADDS-Role) from my SYS-255 tech journal.
@@ -53,4 +67,10 @@ Restart WKS01 to apply the changes and verify them.
 
 ![image](https://github.com/user-attachments/assets/21c46187-800b-45d9-8036-6e24256ec460)
 ***
-# 
+# Adding Wazuh Agents to MGMT02 and WKS01
+To add Wazuh agents to MGMT02 and WKS01, I first created a new group called **windows** on the Wazuh dashboard.
+
+**Management > Groups > Add new group**
+
+![image](https://github.com/user-attachments/assets/2eeec76d-1a95-4f09-be22-7e8cd9cda00d)
+
