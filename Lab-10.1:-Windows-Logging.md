@@ -39,7 +39,7 @@ save
 ```
 ***
 # Adding WKS01 to the Domain
-To add WKS01 to the domain, I referenced the following section in Lab 02 - DNS & ADDS Role](https://github.com/AidanP017/Aidan-SYS-255/wiki/Lab-02-%E2%80%90-DNS-&-ADDS-Role) from my SYS-255 tech journal.
+To add WKS01 to the domain, I referenced the following section in [Lab 02 - DNS & ADDS Role](https://github.com/AidanP017/Aidan-SYS-255/wiki/Lab-02-%E2%80%90-DNS-&-ADDS-Role) from my SYS-255 tech journal.
 
 * How to Add the WKS01 Workstation to a New Domain
 
