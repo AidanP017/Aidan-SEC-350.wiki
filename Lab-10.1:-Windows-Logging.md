@@ -91,10 +91,36 @@ The new agents should now be visible from the Wazuh dashboard.
 ![image](https://github.com/user-attachments/assets/6bfb65a0-981e-43b7-b7d8-1ddebac8524a)
 ***
 # Opening a WKS01 --> RDP --> MGMT02 Session
-To open an RDP session from WKS01 to MGMT02, I had to edit configurations on both workstations and double-check my FW-MGMT configurations.
+To open an RDP session from WKS01 to MGMT02, I had to edit configurations on both workstations.
 
 ## WKS01
 On WKS01, I created an inbound rule on the Windows Defender Firewall that allows port 3389.
 
 ![image](https://github.com/user-attachments/assets/5ca05cbb-7d66-4e00-bd97-2e98ac885420)
 
+## MGMT02
+On MGMT02, I added my named user to the "Remote Desktop Users" group to be used to faciliate the RDP connection from the **Active Directory Users and Computers** tab in Server Manager.
+
+I navigated to **Active Directory Users and Computers > aidan.local > Computers** and entered the Properties settings for **WKS01-AIDAN**.
+
+In the **Member Of** tab, I added WKS01 to the group "Remote Desktop Users" and applied the changes.
+
+![image](https://github.com/user-attachments/assets/f2feca81-99dc-44f4-8413-e4a4a46239f3)
+
+Then, in the Group Policy Management Editor, open **Local Security Policy** (type and run ```gpedit.msc``` in the Windows start search bar) and navigate to **Local Computer Policy > Computer Configuration > Windows Settings > Security Settings > Local Policies > User Rights Assignment**.
+
+Here, look for the policy titled "Allow log on through Remote Desktop Services", enable it if not enabled, and edit the Properties settings to add the user **AIDAN\aidan** and the group "Remote Desktop Users" to the policy. Do not forget to apply the changes.
+
+![image](https://github.com/user-attachments/assets/be4afeb2-1178-4d84-85d0-dfd4bfae21ba)
+
+## Final Verification
+Lastly, open up PowerShell on WKS01 and run ```Test-NetConnection -ComputerName 172.16.200.11 -Port 3389``` to verify that the RDP port is available. If everything is working properly, this command should output successfully.
+
+![image](https://github.com/user-attachments/assets/06900e96-66d0-4b7f-884f-446221d9f8fb)
+***
+# Troubleshooting
+## FW-MGMT LAN-to-MGMT Rule 40 Source Address Removal
+TBA
+
+
+![image](https://github.com/user-attachments/assets/6d676a93-4708-4056-afc0-4e305cb303b3)
