@@ -72,6 +72,6 @@ Weeks 12 and 13 covered material about remote access and VPN connections, encomp
 [Project 2: Remote Access](https://github.com/AidanP017/Aidan-SEC-350/wiki/Project-2:-Remote-Access)
 
 ### Week 14: Windows Logging
-Week 14 included material about logging practices on Windows sessions as well as the configuration of Active Directory (AD) Domain Services to join Windows workstations to a created domain and perform RDP tests. This week's material includes one journal entry.
+Week 14 included material about logging practices on Windows systems as well as the configuration of Active Directory (AD) Domain Services to join Windows workstations to a created domain and perform RDP tests. This week's material includes one journal entry.
 
 [Lab 10.1: Windows Logging](https://github.com/AidanP017/Aidan-SEC-350/wiki/Lab-10.1:-Windows-Logging)
