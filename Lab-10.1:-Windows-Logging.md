@@ -90,4 +90,11 @@ The new agents should now be visible from the Wazuh dashboard.
 
 ![image](https://github.com/user-attachments/assets/6bfb65a0-981e-43b7-b7d8-1ddebac8524a)
 ***
-# 
+# Opening a WKS01 --> RDP --> MGMT02 Session
+To open an RDP session from WKS01 to MGMT02, I had to edit configurations on both workstations and double-check my FW-MGMT configurations.
+
+## WKS01
+On WKS01, I created an inbound rule on the Windows Defender Firewall that allows port 3389.
+
+![image](https://github.com/user-attachments/assets/5ca05cbb-7d66-4e00-bd97-2e98ac885420)
+
