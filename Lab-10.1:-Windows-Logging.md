@@ -117,6 +117,17 @@ Here, look for the policy titled "Allow log on through Remote Desktop Services",
 Lastly, open up PowerShell on WKS01 and run ```Test-NetConnection -ComputerName 172.16.200.11 -Port 3389``` to verify that the RDP port is available. If everything is working properly, this command should output successfully.
 
 ![image](https://github.com/user-attachments/assets/06900e96-66d0-4b7f-884f-446221d9f8fb)
+
+## Testing the Connection
+On WKS01, open up the Remote Desktop Connection application and connect to MGMT02 at 172.16.200.11.
+
+![image](https://github.com/user-attachments/assets/42496e9c-513d-4488-9ad1-a62186ccef95)
+
+You should be prompted to enter your credentials for your named user on MGMT02. Ignore the warning and proceed with the connection.
+
+If everything was done successfully, you should be able to open up the connection and verify it.
+
+![image](https://github.com/user-attachments/assets/fa1c875c-889c-46b1-b11b-3133ec3f0760)
 ***
 # Troubleshooting
 ## FW-MGMT LAN-to-MGMT Rule 40 Source Address Removal
