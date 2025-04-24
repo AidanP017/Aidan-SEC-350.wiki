@@ -152,7 +152,7 @@ save
 ```
 
 ## Definition for the "Access this computer from the network" Policy on MGMT02
-THen on MGMT02, I had to reopen the Group Policy Management Editor and renavigate to **Local Computer Policy > Computer Configuration > Windows Settings > Security Settings > Local Policies > User Rights Assignment**.
+Then on MGMT02, I had to reopen the Group Policy Management Editor and renavigate to **Local Computer Policy > Computer Configuration > Windows Settings > Security Settings > Local Policies > User Rights Assignment**.
 
 Here, I looked for the policy titled "Access this computer from the network", enable it if not enabled, and edit the Properties settings to add the user **AIDAN\aidan** and the group "Remote Desktop Users" to the policy. Do not forget to apply the changes.
 
