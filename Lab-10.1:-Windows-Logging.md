@@ -130,8 +130,32 @@ If everything was done successfully, you should be able to open up the connectio
 ![image](https://github.com/user-attachments/assets/fa1c875c-889c-46b1-b11b-3133ec3f0760)
 ***
 # Troubleshooting
-## FW-MGMT LAN-to-MGMT Rule 40 Source Address Removal
-TBA
+While I was able to open a successful RDP session between WKS01 and MGMT02, I was initially rejected access and made two fixes to create the connection.
 
+## Changes to the LAN-to-MGMT Firewall on FW-MGMT 
+On FW-MGMT, I disabled rule 40 for the LAN-to-MGMT firewall as it contained a source address of 172.16.50.4 associated with Log01 (my Jump box). This was done to clear confusion when making the RDP connection.
+
+```
+configure
+set firewall name LAN-to-MGMT rule 40 disable
+```
+
+After disabling rule 40, I created a new rule similar to this one but excluded the source address.
+
+```
+set firewall name LAN-to-MGMT rule 70 action 'accept'
+set firewall name LAN-to-MGMT rule 70 protocol 'tcp'
+set firewall name LAN-to-MGMT rule 70 destination port '3389'
+set firewall name LAN-to-MGMT rule 70 destination address '172.16.200.11'
+commit
+save
+```
+
+## Definition for the "Access this computer from the network" Policy on MGMT02
+THen on MGMT02, I had to reopen the Group Policy Management Editor and renavigate to **Local Computer Policy > Computer Configuration > Windows Settings > Security Settings > Local Policies > User Rights Assignment**.
+
+Here, I looked for the policy titled "Access this computer from the network", enable it if not enabled, and edit the Properties settings to add the user **AIDAN\aidan** and the group "Remote Desktop Users" to the policy. Do not forget to apply the changes.
 
 ![image](https://github.com/user-attachments/assets/6d676a93-4708-4056-afc0-4e305cb303b3)
+
+Once I finished with these troubleshooting steps, I was able to use RDP successfully.
