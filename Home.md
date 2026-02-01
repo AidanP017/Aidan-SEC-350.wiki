@@ -1,7 +1,7 @@
 # Welcome to the Aidan-SEC-350 Wiki!
 
 ## Wiki Description
-This wiki covers Network & Security Controls (SEC-350). This course examines network-based threats from the Internet or the local LAN, and the means to detect and address such attacks. Central topics include:
+This wiki covers Network & Security Controls (SEC-350). This course examines network-based threats from the Internet or Local Area Networks (LANs), and the means to detect and address such attacks. Central topics include:
 
 * An Introduction to Information Security
 * An Introduction to Network Firewalls and Packet Filtering
